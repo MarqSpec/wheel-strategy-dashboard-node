@@ -1,0 +1,139 @@
+/* Layout for the History tab, following the history wireframe. */
+
+.history {
+  text-align: left;
+  padding: 16px;
+}
+
+.history .badge,
+.history .thin {
+  border: 1px solid var(--badge-line, var(--accent));
+  border-radius: 4px;
+  color: var(--badge-ink, var(--accent));
+  background: var(--badge-fill, transparent);
+  padding: 0 6px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.history .thin {
+  border-style: dashed;
+}
+
+.history .freshness,
+.history .note,
+.history .sub,
+.history .scope {
+  font-size: 0.85em;
+}
+
+.history .panel,
+.history .empty {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.history .panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 800px) {
+  .history .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.history .history-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 4px 16px;
+}
+
+.history .history-filter .field {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.history .field-error,
+.history [role="alert"] {
+  color: var(--danger);
+  font-size: 0.85em;
+}
+
+.history table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+}
+
+.history th,
+.history td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.history .bar {
+  display: inline-block;
+  height: 10px;
+  max-width: 100%;
+  background: var(--accent-border);
+}
+
+.history .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.history button.score-value {
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.history .score {
+  position: relative;
+}
+
+.history .score-inputs {
+  position: absolute;
+  z-index: 1;
+  top: 1.6em;
+  right: 0;
+  min-width: 280px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+
+.history .score-inputs dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 4px 0 0;
+}
+
+.history .score-inputs dl div {
+  display: contents;
+}
+
+.history .score-inputs dd {
+  margin: 0;
+}

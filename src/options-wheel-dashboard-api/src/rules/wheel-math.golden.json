@@ -1,0 +1,90 @@
+{
+  "source": "The .NET version's WheelMathTests. Each expected value is the decimal the .NET test asserts.",
+  "cases": [
+    { "name": "collateral", "fn": "collateral", "args": { "strike": 47.5, "contracts": 2 }, "expected": "9500" },
+    {
+      "name": "fits equal cash",
+      "fn": "fitsBudget",
+      "args": { "strike": 50, "contracts": 1, "cash": 5000 },
+      "expected": true
+    },
+    {
+      "name": "fits below cash",
+      "fn": "fitsBudget",
+      "args": { "strike": 49.99, "contracts": 1, "cash": 5000 },
+      "expected": true
+    },
+    {
+      "name": "fits one dollar over",
+      "fn": "fitsBudget",
+      "args": { "strike": 50.01, "contracts": 1, "cash": 5000 },
+      "expected": false
+    },
+    {
+      "name": "credit",
+      "fn": "credit",
+      "args": { "premiumPerShare": 1.25, "contracts": 2, "fees": 1.3 },
+      "expected": "248.70"
+    },
+    {
+      "name": "credit fees exceed premium",
+      "fn": "credit",
+      "args": { "premiumPerShare": 0, "contracts": 1, "fees": 0.65 },
+      "expected": "-0.65"
+    },
+    { "name": "mid", "fn": "mid", "args": { "bid": 0.95, "ask": 1.15 }, "expected": "1.05" },
+    { "name": "mid missing bid", "fn": "mid", "args": { "bid": null, "ask": 1.15 }, "expected": null },
+    { "name": "mid crossed", "fn": "mid", "args": { "bid": 1.15, "ask": 0.95 }, "expected": null },
+    { "name": "spread percent", "fn": "spreadPercent", "args": { "bid": 0.95, "ask": 1.05 }, "expected": "10" },
+    { "name": "spread zero mid", "fn": "spreadPercent", "args": { "bid": 0, "ask": 0 }, "expected": null },
+    { "name": "spread missing ask", "fn": "spreadPercent", "args": { "bid": 0.95, "ask": null }, "expected": null },
+    {
+      "name": "annualized",
+      "fn": "annualizedReturn",
+      "args": { "premium": 100, "capital": 5000, "daysToExpiry": 73 },
+      "expected": "0.1"
+    },
+    {
+      "name": "annualized zero premium",
+      "fn": "annualizedReturn",
+      "args": { "premium": 0, "capital": 5000, "daysToExpiry": 30 },
+      "expected": "0"
+    },
+    {
+      "name": "annualized zero dte",
+      "fn": "annualizedReturn",
+      "args": { "premium": 100, "capital": 5000, "daysToExpiry": 0 },
+      "expected": null
+    },
+    {
+      "name": "annualized zero capital",
+      "fn": "annualizedReturn",
+      "args": { "premium": 100, "capital": 0, "daysToExpiry": 30 },
+      "expected": null
+    },
+    {
+      "name": "csp annualized",
+      "fn": "cashSecuredPutAnnualizedReturn",
+      "args": { "premiumPerShare": 1, "strike": 50, "contracts": 1, "daysToExpiry": 73, "fees": 0 },
+      "expected": "0.1"
+    },
+    {
+      "name": "csp annualized net of fees",
+      "fn": "cashSecuredPutAnnualizedReturn",
+      "args": { "premiumPerShare": 1, "strike": 50, "contracts": 1, "daysToExpiry": 73, "fees": 0.65 },
+      "expected": "0.09935"
+    },
+    {
+      "name": "call annualized",
+      "fn": "coveredCallAnnualizedReturn",
+      "args": { "premiumPerShare": 0.5, "assignmentStrike": 50, "contracts": 1, "daysToExpiry": 73, "fees": 0 },
+      "expected": "0.05"
+    },
+    {
+      "name": "call annualized net of fees",
+      "fn": "coveredCallAnnualizedReturn",
+      "args": { "premiumPerShare": 0.5, "assignmentStrike": 50, "contracts": 1, "daysToExpiry": 73, "fees": 0.65 },
+      "expected": "0.04935"
+    }
+  ]
+}

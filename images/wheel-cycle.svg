@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+  <title id="t">One Wheel cycle</title>
+  <desc id="d">Sell a cash-secured put; if it expires or is bought back, start again; if it is assigned, hold the shares and sell covered calls until the shares are called away, which closes the cycle.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #4a5568; }
+    .l { font-size: 12px; fill: #2d3748; }
+    .ln { stroke: #4a5568; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect x="0" y="0" width="960" height="500" fill="#ffffff"/>
+  <text x="20" y="32" class="h" style="font-size:18px">One Wheel cycle</text>
+
+  <!-- states -->
+  <rect x="30" y="200" width="170" height="70" rx="8" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"/>
+  <text x="115" y="229" class="h" text-anchor="middle">Cash</text>
+  <text x="115" y="249" class="s" text-anchor="middle">within your budget</text>
+
+  <rect x="385" y="60" width="190" height="70" rx="8" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5"/>
+  <text x="480" y="89" class="h" text-anchor="middle">Short put</text>
+  <text x="480" y="109" class="s" text-anchor="middle">cash-secured</text>
+
+  <rect x="760" y="200" width="170" height="70" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="1.5"/>
+  <text x="845" y="229" class="h" text-anchor="middle">Shares held</text>
+  <text x="845" y="249" class="s" text-anchor="middle">100 per contract</text>
+
+  <rect x="385" y="340" width="190" height="70" rx="8" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.5"/>
+  <text x="480" y="369" class="h" text-anchor="middle">Short covered call</text>
+  <text x="480" y="389" class="s" text-anchor="middle">against the shares</text>
+
+  <!-- 1: cash -> put -->
+  <path d="M115,200 Q140,90 383,84" class="ln" marker-end="url(#a)"/>
+  <text x="30" y="72" class="l">1. Sell a cash-secured put</text>
+  <text x="30" y="88" class="s">collateral = 100 × strike</text>
+  <!-- put -> cash -->
+  <path d="M420,130 L202,240" class="ln" marker-end="url(#a)"/>
+  <text x="300" y="218" class="l">expires or bought back:</text>
+  <text x="300" y="234" class="s">keep the premium, start again</text>
+
+  <!-- 2: put -> shares -->
+  <path d="M575,100 L790,198" class="ln" marker-end="url(#a)"/>
+  <text x="690" y="110" class="l">2. Assigned</text>
+  <text x="690" y="126" class="s">buy the shares at the strike</text>
+
+  <!-- 3: shares -> call -->
+  <path d="M845,270 L577,385" class="ln" marker-end="url(#a)"/>
+  <text x="720" y="392" class="l">3. Sell a covered call</text>
+  <!-- call -> shares -->
+  <path d="M560,340 L780,272" class="ln" marker-end="url(#a)"/>
+  <text x="545" y="262" class="l">expires or bought back:</text>
+  <text x="545" y="278" class="s">keep the shares, sell another</text>
+
+  <!-- 4: call -> cash -->
+  <path d="M385,375 L130,272" class="ln" marker-end="url(#a)"/>
+  <text x="30" y="362" class="l">4. Called away: the shares are</text>
+  <text x="30" y="378" class="s">sold at the call's strike,</text>
+  <text x="30" y="394" class="s">which closes the cycle</text>
+
+  <text x="20" y="450" class="s">Every premium collected, net of fees and buy-backs, lowers the cycle's cost basis. A roll replaces an open option with a new one.</text>
+  <text x="20" y="472" class="s">The Positions tab tracks these steps from legs you record by hand (FR-8). You place every trade at your own broker.</text>
+</svg>

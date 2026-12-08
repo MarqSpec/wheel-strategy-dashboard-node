@@ -1,0 +1,251 @@
+/* Layout for the Scanner tab, following the scanner wireframe. */
+
+.scanner {
+  text-align: left;
+  padding: 16px 24px;
+}
+
+.scanner .badge {
+  border: 1px solid var(--badge-line);
+  border-radius: 3px;
+  color: var(--badge-ink);
+  background: var(--badge-fill);
+  padding: 0 6px;
+  font: 600 11px/18px var(--mono);
+}
+
+.scanner .note,
+.scanner .run-line {
+  font-size: 0.85em;
+}
+
+.scanner .partial strong {
+  color: var(--ink);
+}
+
+.scanner .scan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.scanner .scan-filter .note {
+  flex: 1 0 100%;
+}
+
+.scanner .scan-filter .fields {
+  display: contents;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.scanner .scan-filter legend {
+  font-size: 0.85em;
+  padding: 0;
+}
+
+.scanner .scan-filter .field {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.scanner .scan-filter .field label {
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .scanner .scan-filter {
+    gap: 12px 16px;
+  }
+
+  .scanner .scan-filter .fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+  }
+
+  .scanner .scan-filter .field {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .scanner .scan-filter {
+    flex-wrap: nowrap;
+  }
+
+  .scanner .scan-filter .note,
+  .scanner .scan-filter legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .scanner .scan-filter .fields {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .scanner .scan-filter input,
+  .scanner .scan-filter select {
+    width: 6.2em;
+    min-width: 0;
+  }
+
+  .scanner .scan-filter .actions {
+    white-space: nowrap;
+    margin: 0;
+  }
+}
+
+.scanner .scan-filter input,
+.scanner .scan-filter select {
+  min-width: 96px;
+  width: 8.5em;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.scanner .field-error,
+.scanner [role="alert"] {
+  color: var(--danger);
+  font-size: 0.85em;
+}
+
+.scanner .actions button {
+  margin-right: 8px;
+}
+
+.scanner .table-wrap {
+  overflow-x: auto;
+}
+
+.scanner table.candidates {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.scanner .candidates caption {
+  text-align: left;
+  font-size: 0.85em;
+  padding: 4px 0;
+}
+
+.scanner .candidates th,
+.scanner .candidates td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 3px 8px;
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.scanner .candidates th:first-child,
+.scanner .candidates td:first-child,
+.scanner .candidates th[scope="row"] {
+  text-align: left;
+}
+
+.scanner .candidates button.sort,
+.scanner .candidates button.score-value {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.scanner .candidates button.score-value {
+  border-bottom: 1px dotted currentColor;
+}
+
+.scanner .score {
+  position: relative;
+}
+
+.scanner .score-inputs {
+  position: absolute;
+  z-index: 1;
+  top: 1.6em;
+  right: 0;
+  min-width: 280px;
+  max-width: 360px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--line);
+  padding: 8px 10px;
+  white-space: normal;
+  text-align: start;
+}
+
+.scanner .score-inputs dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 4px 0 0;
+}
+
+.scanner .score-inputs dl div {
+  display: contents;
+}
+
+.scanner .score-inputs dd {
+  margin: 0;
+}
+
+.scanner .sparkline {
+  color: var(--text-h);
+  vertical-align: middle;
+}
+
+.scanner .liquidity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: center;
+}
+
+.scanner .liquidity-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scanner .spark-tag {
+  width: 2.2em;
+  font-size: 0.7em;
+  color: var(--text);
+}
+
+.scanner .panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.scanner .empty,
+.scanner .error {
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}

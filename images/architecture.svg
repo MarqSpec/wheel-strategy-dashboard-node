@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="t d">
+  <title id="t">Wheel Strategy Dashboard: how the parts fit together</title>
+  <desc id="d">A browser loads the dashboard; the API, its domain modules, its market-data module and Postgres run on the investor's machine under docker compose on 127.0.0.1; the browser calls the API directly with the API key, through CORS; the market-data module reads Alpaca market data over HTTPS or uses a synthetic market; nothing places an order.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #4a5568; }
+    .l { font-size: 11px; fill: #4a5568; }
+    .box { fill: #ffffff; stroke: #4a5568; stroke-width: 1.5; }
+    .ln { stroke: #4a5568; stroke-width: 1.5; fill: none; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="20" y="32" class="h" style="font-size:18px">How the Wheel Strategy Dashboard fits together</text>
+
+  <!-- the investor's machine -->
+  <rect x="170" y="56" width="580" height="384" rx="10" fill="#f7fafc" stroke="#a0aec0" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="186" y="78" class="s" style="font-weight:600">Your machine: docker compose, every port published on 127.0.0.1 only</text>
+
+  <!-- browser -->
+  <rect x="8" y="104" width="108" height="64" rx="8" class="box"/>
+  <text x="62" y="131" class="h" text-anchor="middle">Browser</text>
+  <text x="62" y="150" class="s" text-anchor="middle">the investor</text>
+
+  <!-- dashboard -->
+  <rect x="200" y="96" width="210" height="84" rx="8" class="box"/>
+  <text x="305" y="121" class="h" text-anchor="middle">web  :5174</text>
+  <text x="305" y="140" class="s" text-anchor="middle">React, served by nginx</text>
+  <text x="305" y="158" class="s" text-anchor="middle">the four Wheel tabs</text>
+
+  <!-- API -->
+  <rect x="200" y="236" width="210" height="104" rx="8" class="box"/>
+  <text x="305" y="261" class="h" text-anchor="middle">API  :5081</text>
+  <text x="305" y="280" class="s" text-anchor="middle">Fastify on Node.js 24</text>
+  <text x="305" y="298" class="s" text-anchor="middle">X-Api-Key when one is set</text>
+  <text x="305" y="316" class="s" text-anchor="middle">/metrics: anonymous</text>
+
+  <!-- domain -->
+  <rect x="490" y="96" width="230" height="84" rx="8" class="box"/>
+  <text x="605" y="121" class="h" text-anchor="middle">Domain modules</text>
+  <text x="605" y="140" class="s" text-anchor="middle">ledger, rules, scanner,</text>
+  <text x="605" y="158" class="s" text-anchor="middle">history, backtest</text>
+
+  <!-- market data -->
+  <rect x="490" y="236" width="230" height="84" rx="8" class="box"/>
+  <text x="605" y="261" class="h" text-anchor="middle">Market data</text>
+  <text x="605" y="280" class="s" text-anchor="middle">one GET-only HTTP exit</text>
+  <text x="605" y="298" class="s" text-anchor="middle">Alpaca, or synthetic with no key</text>
+
+  <!-- Postgres -->
+  <rect x="200" y="364" width="210" height="60" rx="8" class="box"/>
+  <text x="305" y="389" class="h" text-anchor="middle">Postgres 17  :5433</text>
+  <text x="305" y="408" class="s" text-anchor="middle">your records</text>
+
+  <!-- Alpaca -->
+  <rect x="780" y="236" width="160" height="84" rx="8" class="box"/>
+  <text x="860" y="261" class="h" text-anchor="middle">Alpaca</text>
+  <text x="860" y="280" class="s" text-anchor="middle">market data only</text>
+  <text x="860" y="298" class="s" text-anchor="middle">optional</text>
+
+  <!-- arrows -->
+  <path d="M116,136 L198,136" class="ln" marker-end="url(#a)"/>
+  <text x="143" y="128" class="l" text-anchor="middle">the page</text>
+
+  <path d="M62,168 L62,288 L198,288" class="ln" marker-end="url(#a)"/>
+  <text x="70" y="214" class="l">HTTP + API key</text>
+  <text x="70" y="229" class="l">CORS (D-16)</text>
+
+  <path d="M410,262 L488,152" class="ln" marker-end="url(#a)"/>
+  <path d="M410,288 L488,280" class="ln" marker-end="url(#a)"/>
+  <path d="M605,180 L605,234" class="ln" marker-end="url(#a)"/>
+
+  <path d="M305,340 L305,362" class="ln" marker-end="url(#a)"/>
+  <text x="313" y="356" class="l">Kysely</text>
+
+  <path d="M720,278 L778,278" class="ln" marker-end="url(#a)"/>
+  <text x="749" y="270" class="l" text-anchor="middle">HTTPS</text>
+
+  <!-- invariant -->
+
+  <rect x="20" y="460" width="920" height="40" rx="8" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"/>
+  <text x="480" y="485" class="h" text-anchor="middle" style="fill:#9b2c2c">Read-only: nothing in it places, changes or cancels an order, paper included (D-8)</text>
+</svg>

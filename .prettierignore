@@ -1,0 +1,11 @@
+dist/
+coverage/
+node_modules/
+pnpm-lock.yaml
+*.md
+src/options-wheel-dashboard-api/src/market-data/synthetic/synthetic-market.golden.json
+src/options-wheel-dashboard-api/src/rules/parity.golden.json
+src/options-wheel-dashboard-api/src/ledger/parity.golden.json
+src/options-wheel-dashboard-api/src/scanner/scan-filter.golden.json
+src/options-wheel-dashboard-api/src/scanner/put-selection.golden.json
+src/options-wheel-dashboard-api/src/scanner/scan-filter.v1.schema.json

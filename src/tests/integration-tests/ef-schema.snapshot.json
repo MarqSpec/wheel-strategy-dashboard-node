@@ -1,0 +1,1670 @@
+{
+  "source": "This file is the Postgres 17 catalog after applying this port's migrations. It was checked against a database migrated by the .NET API itself (EF migrations through 20261204170253_BacktestRateNullable): every table, column type, nullability, default, index (with NULLS NOT DISTINCT) and foreign key is the same. Column order is this port's own.",
+  "tables": {
+    "BacktestCycle": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "BacktestRunId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ClosedOn",
+          "type": "date",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Collateral",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Dividends",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": "0.0"
+        },
+        {
+          "name": "LegsJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "OpenedOn",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "PremiumCollected",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RealizedPnl",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RealizedReturn",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestCycle_BacktestRunId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["BacktestRunId"]
+        },
+        {
+          "name": "PK_BacktestCycle",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "BacktestDataLoad": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "ContractCount",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FirstDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "LastDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "LoadedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MaxDaysToExpiry",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "OptionBarCount",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RiskFreeRate",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StrikeBandPercent",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "UnknownCount",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Feed",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestDataLoad_Underlying_Feed_FirstDate_LastDate_MaxDays~",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": true,
+          "columns": [
+            "Underlying",
+            "Feed",
+            "FirstDate",
+            "LastDate",
+            "MaxDaysToExpiry",
+            "StrikeBandPercent",
+            "RiskFreeRate"
+          ]
+        },
+        {
+          "name": "PK_BacktestDataLoad",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "BacktestDividend": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "Cash",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ExDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Feed",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestDividend_Underlying_ExDate_Feed",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "ExDate", "Feed"]
+        },
+        {
+          "name": "PK_BacktestDividend",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "BacktestOptionBar": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "Close",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Delta",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Expiry",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ImpliedVolatility",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Right",
+          "type": "character varying(8)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RiskFreeRate",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Strike",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "TradeCount",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "UnderlyingClose",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Volume",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Feed",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "NoTrade",
+          "type": "boolean",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestOptionBar_Underlying_Date",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "Date"]
+        },
+        {
+          "name": "IX_BacktestOptionBar_Underlying_Expiry_Right_Strike_Date_Feed",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "Expiry", "Right", "Strike", "Date", "Feed"]
+        },
+        {
+          "name": "PK_BacktestOptionBar",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "BacktestRun": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "AnnualizedReturn",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "AssignmentCount",
+          "type": "integer",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "AssumptionsJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "CalledAwayCount",
+          "type": "integer",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ClosedCycleCount",
+          "type": "integer",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "CompletedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "DataFromDate",
+          "type": "date",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "DataSettingsJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "DataToDate",
+          "type": "date",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "EndingEquity",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "EquityJson",
+          "type": "jsonb",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FillModelJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FromDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MaxDrawdown",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RulesJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "SavedRuleSetId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StartedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StartingCash",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Status",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StopReason",
+          "type": "character varying(500)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Tickers",
+          "type": "text[]",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ToDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "TotalReturn",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "TradingDays",
+          "type": "integer",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestRun_SavedRuleSetId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["SavedRuleSetId"]
+        },
+        {
+          "name": "IX_BacktestRun_StartedAt",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["StartedAt"]
+        },
+        {
+          "name": "PK_BacktestRun",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "BacktestUnderlyingBar": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "Close",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "High",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Low",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Open",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Feed",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_BacktestUnderlyingBar_Underlying_Date_Feed",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "Date", "Feed"]
+        },
+        {
+          "name": "PK_BacktestUnderlyingBar",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "CycleRevision": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "Change",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ChangedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Reason",
+          "type": "character varying(200)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "WheelCycleId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_CycleRevision_WheelCycleId_ChangedAt",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["WheelCycleId", "ChangedAt"]
+        },
+        {
+          "name": "PK_CycleRevision",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "Leg": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "BuyBackPerShare",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Contracts",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Expiry",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Fees",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FilledAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Kind",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "PremiumPerShare",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ReplacesLegId",
+          "type": "bigint",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Right",
+          "type": "character varying(8)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Strike",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "VoidReason",
+          "type": "character varying(200)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "VoidedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "WheelCycleId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_Leg_ReplacesLegId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["ReplacesLegId"]
+        },
+        {
+          "name": "IX_Leg_WheelCycleId_FilledAt",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["WheelCycleId", "FilledAt"]
+        },
+        {
+          "name": "PK_Leg",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "LegRevision": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "BuyBackPerShare",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Change",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ChangedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Contracts",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Expiry",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Fees",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FilledAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Kind",
+          "type": "character varying(32)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "LegId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "PremiumPerShare",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Reason",
+          "type": "character varying(200)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Right",
+          "type": "character varying(8)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Strike",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_LegRevision_LegId_ChangedAt",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["LegId", "ChangedAt"]
+        },
+        {
+          "name": "PK_LegRevision",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "PutPath": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "DayCount",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "DaysJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Expiry",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FirstDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "LastDate",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ReadAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Reads",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Strike",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_PutPath_Underlying_Expiry_Strike",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "Expiry", "Strike"]
+        },
+        {
+          "name": "PK_PutPath",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "SavedRuleSet": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "CreatedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Name",
+          "type": "character varying(100)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ProfitTakePercent",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RollAtDaysToExpiry",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "RollWhenStrikeTested",
+          "type": "boolean",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StopLossMultiple",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MaxDaysToExpiry",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MaxDelta",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MaxSpreadPercent",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MinDaysToExpiry",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MinDelta",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "MinOpenInterest",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_SavedRuleSet_Name",
+          "unique": true,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Name"]
+        },
+        {
+          "name": "PK_SavedRuleSet",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "ScanCandidate": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "ClosesJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "Collateral",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Delta",
+          "type": "numeric(18,6)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Dte",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Expiry",
+          "type": "date",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "LiquidityJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "OpenInterest",
+          "type": "integer",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "PremiumPerShare",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ProjectedAnnualizedReturn",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "QuotedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ScanRunId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "SpreadPercent",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Strike",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "UnderlyingPrice",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_ScanCandidate_ScanRunId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["ScanRunId"]
+        },
+        {
+          "name": "IX_ScanCandidate_Underlying_ScanRunId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying", "ScanRunId"]
+        },
+        {
+          "name": "PK_ScanCandidate",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "ScanRun": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "CashBudget",
+          "type": "numeric(18,6)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "CompletedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "FilterJson",
+          "type": "jsonb",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Freshness",
+          "type": "character varying(16)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "NextTicker",
+          "type": "character varying(16)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "QuotedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "SavedRuleSetId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StartTicker",
+          "type": "character varying(16)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StartedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Status",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "StopReason",
+          "type": "character varying(300)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "TickersRead",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": "0"
+        },
+        {
+          "name": "Trigger",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "UniverseSize",
+          "type": "integer",
+          "nullable": false,
+          "identity": null,
+          "default": "0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_ScanRun_SavedRuleSetId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["SavedRuleSetId"]
+        },
+        {
+          "name": "IX_ScanRun_StartedAt",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["StartedAt"]
+        },
+        {
+          "name": "PK_ScanRun",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    },
+    "WheelCycle": {
+      "columns": [
+        {
+          "name": "Id",
+          "type": "bigint",
+          "nullable": false,
+          "identity": "BY DEFAULT",
+          "default": null
+        },
+        {
+          "name": "ClosedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "OpenedAt",
+          "type": "timestamptz",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "SavedRuleSetId",
+          "type": "bigint",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "ScanCandidateId",
+          "type": "bigint",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "Underlying",
+          "type": "character varying(16)",
+          "nullable": false,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "VoidReason",
+          "type": "character varying(200)",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        },
+        {
+          "name": "VoidedAt",
+          "type": "timestamptz",
+          "nullable": true,
+          "identity": null,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "IX_WheelCycle_SavedRuleSetId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["SavedRuleSetId"]
+        },
+        {
+          "name": "IX_WheelCycle_ScanCandidateId",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["ScanCandidateId"]
+        },
+        {
+          "name": "IX_WheelCycle_Underlying",
+          "unique": false,
+          "primary": false,
+          "nullsNotDistinct": false,
+          "columns": ["Underlying"]
+        },
+        {
+          "name": "PK_WheelCycle",
+          "unique": true,
+          "primary": true,
+          "nullsNotDistinct": false,
+          "columns": ["Id"]
+        }
+      ]
+    }
+  },
+  "foreignKeys": [
+    {
+      "name": "FK_BacktestCycle_BacktestRun_BacktestRunId",
+      "table": "BacktestCycle",
+      "columns": ["BacktestRunId"],
+      "referencedTable": "BacktestRun",
+      "referencedColumns": ["Id"],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "FK_BacktestRun_SavedRuleSet_SavedRuleSetId",
+      "table": "BacktestRun",
+      "columns": ["SavedRuleSetId"],
+      "referencedTable": "SavedRuleSet",
+      "referencedColumns": ["Id"],
+      "onDelete": "RESTRICT"
+    },
+    {
+      "name": "FK_CycleRevision_WheelCycle_WheelCycleId",
+      "table": "CycleRevision",
+      "columns": ["WheelCycleId"],
+      "referencedTable": "WheelCycle",
+      "referencedColumns": ["Id"],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "FK_LegRevision_Leg_LegId",
+      "table": "LegRevision",
+      "columns": ["LegId"],
+      "referencedTable": "Leg",
+      "referencedColumns": ["Id"],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "FK_Leg_Leg_ReplacesLegId",
+      "table": "Leg",
+      "columns": ["ReplacesLegId"],
+      "referencedTable": "Leg",
+      "referencedColumns": ["Id"],
+      "onDelete": "RESTRICT"
+    },
+    {
+      "name": "FK_Leg_WheelCycle_WheelCycleId",
+      "table": "Leg",
+      "columns": ["WheelCycleId"],
+      "referencedTable": "WheelCycle",
+      "referencedColumns": ["Id"],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "FK_ScanCandidate_ScanRun_ScanRunId",
+      "table": "ScanCandidate",
+      "columns": ["ScanRunId"],
+      "referencedTable": "ScanRun",
+      "referencedColumns": ["Id"],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "FK_ScanRun_SavedRuleSet_SavedRuleSetId",
+      "table": "ScanRun",
+      "columns": ["SavedRuleSetId"],
+      "referencedTable": "SavedRuleSet",
+      "referencedColumns": ["Id"],
+      "onDelete": "RESTRICT"
+    },
+    {
+      "name": "FK_WheelCycle_SavedRuleSet_SavedRuleSetId",
+      "table": "WheelCycle",
+      "columns": ["SavedRuleSetId"],
+      "referencedTable": "SavedRuleSet",
+      "referencedColumns": ["Id"],
+      "onDelete": "RESTRICT"
+    },
+    {
+      "name": "FK_WheelCycle_ScanCandidate_ScanCandidateId",
+      "table": "WheelCycle",
+      "columns": ["ScanCandidateId"],
+      "referencedTable": "ScanCandidate",
+      "referencedColumns": ["Id"],
+      "onDelete": "RESTRICT"
+    }
+  ]
+}

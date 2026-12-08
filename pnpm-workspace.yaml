@@ -1,0 +1,4 @@
+# The workspace's packages (CONVENTIONS.md §2, §9). pnpm-lock.yaml pins all of them.
+packages:
+  - src/options-wheel-dashboard-api
+  - src/web

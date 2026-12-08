@@ -1,0 +1,181 @@
+/* Layout for the Positions tab, following the positions wireframe. */
+
+.positions {
+  text-align: left;
+  padding: 16px;
+}
+
+.positions table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+}
+
+.positions th,
+.positions td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.positions caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.positions .note {
+  font-size: 0.85em;
+}
+
+.positions .cycle,
+.positions .panel,
+.positions section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.positions .cycle {
+  overflow: visible;
+}
+
+.positions .cycle-figures {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 2px 16px;
+  margin: 8px 0;
+}
+
+.positions .cycle-figures dt {
+  font-size: 0.75em;
+  grid-row: 1;
+}
+
+.positions .cycle-figures dd {
+  margin: 0;
+  color: var(--text-h);
+  grid-row: 2;
+}
+
+.positions .strip-and-cutoffs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+@media (min-width: 1100px) {
+  .positions .strip-and-cutoffs {
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.4fr);
+    align-items: start;
+  }
+}
+
+.positions .price-strip {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.positions .price-strip svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24px;
+}
+
+.positions .price-strip .axis,
+.positions .price-strip .mark {
+  stroke: var(--line);
+}
+
+.positions .price-strip-labels span:not(.leader) {
+  position: absolute;
+  transform: translateX(-50%);
+  font: 12px/1.2 var(--mono);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.positions .price-strip-labels .leader {
+  position: absolute;
+  height: 1px;
+  background: var(--line);
+}
+
+.positions .price-strip-labels .now {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.positions .price-strip .now {
+  stroke: var(--ink);
+}
+
+.positions .price-strip .now::after {
+  width: 3px;
+  background: var(--ink);
+}
+
+.positions tr.hit {
+  background: var(--fill);
+}
+
+.positions .split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.positions .split > section {
+  margin-bottom: 0;
+}
+
+.positions .leg-form .field {
+  display: grid;
+  grid-template-columns: 160px 240px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.positions .field-error,
+.positions .form-error {
+  color: var(--danger);
+  font-size: 0.85em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.positions .void td,
+.positions .void-reason {
+  color: var(--text);
+}
+
+.positions .cycle-actions {
+  margin: 0 0 8px;
+}
+
+.positions .void-form {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.positions .inline-form {
+  display: inline;
+}

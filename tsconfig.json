@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "src/options-wheel-dashboard-api/tsconfig.build.json" }]
+}

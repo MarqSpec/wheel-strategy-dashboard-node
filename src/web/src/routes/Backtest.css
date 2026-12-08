@@ -1,0 +1,164 @@
+/* The Backtest tab, following the backtest wireframe. */
+
+.backtest {
+  text-align: left;
+  padding: 16px;
+}
+
+.backtest .split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.backtest .split > .panel {
+  margin-bottom: 0;
+}
+
+.backtest .badge,
+.backtest .thin {
+  border: 1px solid var(--badge-line, var(--accent));
+  border-radius: 4px;
+  color: var(--badge-ink, var(--accent));
+  background: var(--badge-fill, transparent);
+  padding: 0 6px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.backtest .thin {
+  border-style: dashed;
+}
+
+.backtest .freshness,
+.backtest .note,
+.backtest .sub,
+.backtest .scope {
+  font-size: 0.85em;
+}
+
+.backtest .panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.backtest .fields {
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 16px;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.backtest legend {
+  font-size: 0.85em;
+  padding: 0;
+}
+
+.backtest .field {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.backtest .field-error,
+.backtest [role="alert"] {
+  color: var(--danger);
+  font-size: 0.85em;
+}
+
+.backtest .running progress {
+  width: 100%;
+  max-width: 360px;
+  display: block;
+  margin: 8px 0;
+}
+
+.backtest .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px 16px;
+  margin: 8px 0 16px;
+}
+
+.backtest .stats dt {
+  font-size: 0.75em;
+}
+
+.backtest .stats dd {
+  color: var(--text-h);
+  margin: 0;
+}
+
+.backtest .equity {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 160px;
+  color: var(--ink);
+  border: 1px solid var(--line-soft);
+  background: var(--fill);
+  padding: 8px;
+}
+
+.backtest .equity-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 12px/1.2 var(--mono);
+  white-space: nowrap;
+}
+
+.backtest .equity svg {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.backtest .equity .baseline {
+  stroke: var(--line);
+  stroke-dasharray: 3 3;
+}
+
+.backtest .equity .fill {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+
+.backtest table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+}
+
+.backtest th,
+.backtest td {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.backtest tr[aria-current="true"] {
+  background: var(--accent-bg);
+}
+
+.backtest details ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+
+.backtest .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

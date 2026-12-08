@@ -1,0 +1,81 @@
+/* The wireframe top bar: brand, bordered tabs, and room on the right for the tab's freshness line. */
+
+.chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.brand {
+  font-weight: 600;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.chrome nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.chrome nav a {
+  display: block;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+  background: var(--fill);
+  color: inherit;
+  text-decoration: none;
+}
+
+.chrome nav a[aria-current="page"] {
+  background: var(--paper);
+  border-bottom-color: var(--paper);
+  font-weight: 600;
+}
+
+.chrome .theme {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.chrome .theme legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.chrome .theme button,
+.chrome .forget {
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.chrome .theme button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.chrome .freshness {
+  margin: 0 0 0 auto;
+  font-family: var(--mono);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
