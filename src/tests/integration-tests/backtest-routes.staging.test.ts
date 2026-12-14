@@ -17,6 +17,7 @@ import { loadConfig } from "../../options-wheel-dashboard-api/src/config.js";
 import { openMigratedDatabase } from "../../options-wheel-dashboard-api/src/db/throwaway.js";
 import { SyntheticMarketDataProvider } from "../../options-wheel-dashboard-api/src/market-data/synthetic/synthetic-market.js";
 import { CycleStore } from "../../options-wheel-dashboard-api/src/positions/cycle-store.js";
+import { testApiKey } from "../../options-wheel-dashboard-api/src/test/credentials.js";
 
 // reference: REQUIREMENTS.md UC-4, FR-13–FR-15;
 // Ports the .NET version's BacktestRoutesTests: the Backtest routes end to end on a throwaway migrated Postgres 17 and
@@ -27,7 +28,7 @@ import { CycleStore } from "../../options-wheel-dashboard-api/src/positions/cycl
 // counterpart: this port has one key with every permission (NFR-1), so the 401 with no key is ported instead.
 
 const serverUrl = process.env["DATABASE_URL"];
-const key = "test-key";
+const key = testApiKey;
 const runTimeoutMs = 180_000;
 const request = '{"tickers":["WHLX"],"from":"2026-06-01","to":"2026-07-31","startingCash":100000}';
 

@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { DateOnly } from "../market-data/date-only.js";
 import { Decimal } from "../rules/decimal.js";
 import { type OpenOption } from "../rules/rule-set.js";
+import { readGolden } from "../test/golden.js";
 import { CycleLeg } from "./cycle-leg.js";
 import { CycleSummary, openingCapital, realizedOutcome } from "./cycle-summary.js";
 
@@ -63,7 +62,7 @@ interface FixtureCase {
   readonly openOption?: OpenFixture | null;
 }
 
-const fixture = JSON.parse(readFileSync(new URL("./parity.golden.json", import.meta.url), "utf8")) as {
+const fixture = readGolden(new URL("./parity.golden.json", import.meta.url)) as {
   cases: FixtureCase[];
 };
 

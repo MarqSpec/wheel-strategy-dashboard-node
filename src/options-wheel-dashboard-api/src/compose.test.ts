@@ -15,13 +15,14 @@ import { createMarketDataProvider } from "./market-data/alpaca/create-market-dat
 import { SyntheticMarketDataProvider } from "./market-data/synthetic/synthetic-market.js";
 import { Ticker } from "./market-data/ticker.js";
 import { type CycleRow, type CycleStore } from "./positions/cycle-store.js";
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "./test/credentials.js";
 
 // reference: REQUIREMENTS.md D-2; ARCHITECTURE.md *Market data*
 
 const NOW = new Date("2026-03-10T15:00:00.000Z");
 const clock = { utcNow: () => NOW };
-const KEY = "PKSYNTHETICKEYID0008";
-const SECRET = "synthetic-secret-never-real-0008";
+const KEY = syntheticAlpacaKeyId("0008");
+const SECRET = syntheticAlpacaSecret("0008");
 
 const cycle: CycleRow = {
   id: "7",

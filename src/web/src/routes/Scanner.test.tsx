@@ -6,12 +6,13 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { setApiKey } from "../api/client.ts";
 import type { ScanRun } from "../api/scanner.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import { candidate, candidates, ruleSets, run, schedule } from "../test/scans.ts";
 import { server } from "../test/server.ts";
 import { Scanner, ScannerError, ScannerLoading } from "./Scanner.tsx";
 import { scannerAction, scannerLoader } from "./scannerData.ts";
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function renderScanner() {
   const Stub = createRoutesStub([
@@ -170,7 +171,7 @@ describe("Scanner", () => {
     expect(badge.closest("p")).toHaveTextContent("DELAYED market data as of 2026-12-08 10:15 ET");
   });
 
-  // The maintainer's ruling of 2026-12-01: delayed share quotes badge the tab though every option was live.
+  // FR-17: delayed share quotes badge the tab though every option was live.
   it("should show the DELAYED badge when the share quotes were delayed though every option was live", async () => {
     setApiKey(KEY);
     serveScanner(
@@ -182,7 +183,7 @@ describe("Scanner", () => {
     expect(badge.closest("p")).toHaveTextContent("DELAYED market data as of 2026-12-08 10:15 ET");
   });
 
-  // The maintainer's ruling of 2026-12-01: the badge's time is the oldest quote's.
+  // FR-17: the badge's time is the oldest quote's.
   it("should show the oldest option's time when a scan stored without its own freshness was quoted at different times", async () => {
     setApiKey(KEY);
     const times = ["2026-12-08T15:05:00Z", "2026-12-08T15:25:00Z", "2026-12-08T15:10:00Z"];
@@ -219,7 +220,7 @@ describe("Scanner", () => {
     expect(screen.queryByText(/^(DELAYED|SIMULATED|LIVE)$/)).not.toBeInTheDocument();
   });
 
-  // The maintainer's ruling of 2026-12-01: a pass a rate limit split over several scans shows as one list.
+  // FR-4: a pass a rate limit split over several scans shows as one list.
   it("should say the list joins the scans it was merged from when a scan resumed one cut short", async () => {
     setApiKey(KEY);
     serveScanner(

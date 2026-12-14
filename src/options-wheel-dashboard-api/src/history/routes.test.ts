@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildApp, silentLogger } from "../app.js";
 import { loadConfig } from "../config.js";
+import { testApiKey } from "../test/credentials.js";
 import { THIN_BELOW, cutoffHitRate, picks, projectedVsRealized, assignmentCalibration } from "./accuracy-measures.js";
 import { type HistoryQuery, type HistoryView } from "./history-service.js";
 
@@ -34,14 +35,14 @@ async function appWith() {
     },
   };
   const app = await buildApp({
-    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
     logger: silentLogger(),
     history: { history, settings: { followingDays: 7 } },
   });
   return { app, asked };
 }
 
-const headers = { host: "localhost", "x-api-key": "test-key" };
+const headers = { host: "localhost", "x-api-key": testApiKey };
 const asText = (query: HistoryQuery) => ({
   ticker: query.ticker,
   from: query.from?.toString() ?? null,

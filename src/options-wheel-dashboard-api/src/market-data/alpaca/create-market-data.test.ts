@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../../test/credentials.js";
 import { SyntheticMarketDataProvider } from "../synthetic/synthetic-market.js";
 import { Ticker } from "../ticker.js";
 import { AlpacaMarketDataProvider } from "./alpaca-market-data.js";
 import { AlpacaOptionsError } from "./alpaca-options.js";
 import { createMarketDataProvider } from "./create-market-data.js";
 
-const KEY = "PKSYNTHETICKEYID0007";
-const SECRET = "synthetic-secret-never-real-0007";
+const KEY = syntheticAlpacaKeyId("0007");
+const SECRET = syntheticAlpacaSecret("0007");
 
 describe("createMarketDataProvider", () => {
   it("should treat blank Alpaca settings as unset and stay on the synthetic market", async () => {

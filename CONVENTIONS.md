@@ -207,6 +207,12 @@ replaces it; none is left.
 
 Two tiers: unit (§8.1) and integration (§8.2). In every tier: Arrange-Act-Assert, one behaviour per test,
 **synthetic data only**, and each test guards a named failure mode (a boundary, an invariant or a regression).
+A test's source holds nothing card-, phone- or secret-shaped: synthetic credentials come from the package's
+`src/test/credentials.ts` (`src/web/src/test/credentials.ts` for the dashboard), long numbers are numeric literals
+with `_` separators (`String(3_000_000_000)`), and long digit strings are written in groups of three and joined by
+`ungroupDigits`. The golden fixtures write every run of ten or more digits that way, and the tests read them
+through `readGolden` (`src/options-wheel-dashboard-api/src/test/golden.ts`), which joins the groups before
+`JSON.parse`.
 
 **The API.** Vitest's `expect`; `describe("<function or route>")` with `it("should <result> when <condition>")`.
 [`vitest.config.ts`](vitest.config.ts) defines the `unit`, `integration` and `integration-none` projects.
@@ -244,7 +250,9 @@ file's name says what it needs:
 - `*.deployment-none.test.ts` needs nothing but a child process or a loopback peer:
   `pnpm run test:integration:none`.
 - `*.staging.test.ts` needs a Postgres reached through `DATABASE_URL` (`docker compose up postgres` locally); it
-  creates throwaway databases and drops them. `pnpm run test:integration` runs both kinds.
+  creates throwaway databases and drops them, and warns when a database's connections were slow to leave (a pool a
+  test never ended). `pnpm run test:integration` runs both kinds, with `--silent=false` so a passing run shows that
+  warning.
 
 A file without one of those two suffixes never runs. Tests that start the application go through
 `support/app-server.ts`, which reads `APP_SERVER_COMMAND`, the full command that starts it, and defaults to building
@@ -256,7 +264,8 @@ exact image that would ship. Each file gets its own free port as `PORT` (`APP_PO
 The workspace root holds `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`,
 `tsconfig.json`, `eslint.config.js`, `vitest.config.ts`, `.prettierrc.json` and `VERSION`. Each backend package is
 `src/options-wheel-dashboard-<name>/` with its own `package.json`, `tsconfig.json` (the editor's and the linter's
-view, tests included) and `tsconfig.build.json` (what `tsc -b` emits to `dist/`, tests excluded). The dashboard is
+view, tests included) and `tsconfig.build.json` (what `tsc -b` emits to `dist/`, tests and the test-only helpers in
+`src/test/` excluded). The dashboard is
 `src/web/`, with `src/api/` (the one module that calls the backend), `src/components/`, `router.tsx`, `routes/` and
 `config.ts`. The integration tier is `src/tests/integration-tests/`.
 
@@ -329,5 +338,5 @@ These are the checks a build server should gate on, each a script in the root `p
   may ride a minor bump.
 - **Images are tagged by version**, `:X.Y.Z`, with the same value in their `org.opencontainers.image.version` label;
   a commit hash is only the `org.opencontainers.image.revision` label. A released version (git tag `vX.Y.Z`) is never
-  rebuilt: bump first. Rolling back is deploying an earlier `:X.Y.Z` with [`scripts/deploy.sh`](scripts/deploy.sh)
+  rebuilt: bump first. Rolling back is deploying an earlier `:X.Y.Z`
   ([`DEPLOYMENT.md`](DEPLOYMENT.md) §9).

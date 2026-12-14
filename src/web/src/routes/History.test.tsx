@@ -6,12 +6,13 @@ import { describe, expect, it } from "vitest";
 
 import { setApiKey } from "../api/client.ts";
 import type { HistoryView } from "../api/history.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import { emptyHistory, history } from "../test/history.ts";
 import { server } from "../test/server.ts";
 import { DISCLAIMER, History, HistoryError, HistoryLoading } from "./History.tsx";
 import { historyAction, historyLoader } from "./historyData.ts";
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function renderHistory(entry = "/history") {
   const Stub = createRoutesStub([
@@ -305,8 +306,8 @@ describe("History", () => {
     expect(badge.closest("p")).toHaveTextContent("DELAYED paths · measured 2026-12-08 10:15 ET");
   });
 
-  // FR-12: History reports what happened. No copy on the tab, its hovers, titles, empty state or error and key states
-  // words a measure as an edge, a grade, a forecast or advice, but for the one sentence that says none is.
+  // FR-19, FR-20: History reports what happened. No copy on the tab, its hovers, titles, empty state or error and key
+  // states words a measure as an edge, a grade, a forecast or advice, but for the one sentence that says none is.
   const ADVICE =
     /\b(edge\w*|grade\w*|forecast\w*|predict\w*|expect\w*|advi[cs]\w*|buy\w*|sell\w*|recommend\w*|should|best|opportunit\w*)\b/i;
 

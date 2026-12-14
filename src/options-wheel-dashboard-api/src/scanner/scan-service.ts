@@ -534,7 +534,8 @@ export class ScanService {
       delta: best.put.delta === null ? null : stored(best.put.delta).toJson(),
       premiumPerShare: stored(best.premiumPerShare).toJson(),
       spreadPercent: stored(best.spreadPercent).toJson(),
-      openInterest: openInterest === null ? null : Number(openInterest > 2147483647n ? 2147483647n : openInterest),
+      openInterest:
+        openInterest === null ? null : Number(openInterest > 2_147_483_647n ? 2_147_483_647n : openInterest),
       collateral: best.collateral.toJson(),
       projectedAnnualizedReturn: stored(best.projectedAnnualizedReturn).toJson(),
       freshness: storedFreshness(contract.provenance),

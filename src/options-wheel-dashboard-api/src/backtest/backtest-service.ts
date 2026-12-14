@@ -225,8 +225,8 @@ export class BacktestService {
       signal.throwIfAborted();
       // Simulating is said only once every load has read its bars, as the simulation starts.
       progress?.({ step: BacktestStep.simulating, done: run.tickers.length, total: run.tickers.length });
-      // It gives the event loop back between slices of work, setup included, so the API answers while it runs, and stops
-      // at a cancel without finishing.
+      // It gives the event loop back between slices of work, setup included, so the API answers while it runs, and
+      // stops at a cancel without finishing.
       const result = await this.simulate(
         new BacktestInputs({
           tickers: run.tickers,

@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
+import { readGolden } from "../test/golden.js";
 import * as math from "./wheel-math.js";
 
 interface GoldenCase {
@@ -11,7 +10,7 @@ interface GoldenCase {
   readonly expected: string | boolean | null;
 }
 
-const fixture = JSON.parse(readFileSync(new URL("./wheel-math.golden.json", import.meta.url), "utf8")) as {
+const fixture = readGolden(new URL("./wheel-math.golden.json", import.meta.url)) as {
   cases: GoldenCase[];
 };
 

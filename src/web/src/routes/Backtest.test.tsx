@@ -7,12 +7,13 @@ import { describe, expect, it, vi } from "vitest";
 import type { BacktestRunSummary, BacktestRunView } from "../api/backtest.ts";
 import { hasApiKey, setApiKey } from "../api/client.ts";
 import { backtestRun, backtestSummary, runningRun } from "../test/backtests.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import { server } from "../test/server.ts";
 import { Backtest, BacktestError, BacktestLoading, DISCLAIMER } from "./Backtest.tsx";
 import { backtestAction, backtestLoader, readForm, utcToday } from "./backtestData.ts";
 import { DISCLAIMER as HISTORY_DISCLAIMER } from "./History.tsx";
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function renderBacktest(entry = "/backtest") {
   const Stub = createRoutesStub([

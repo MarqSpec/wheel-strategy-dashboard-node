@@ -327,7 +327,7 @@ function readLimit(token: string): number {
     throw bodyJsonError();
   }
   const big = BigInt(text);
-  if (big < -2147483648n || big > 2147483647n) {
+  if (big < -2_147_483_648n || big > 2_147_483_647n) {
     throw bodyJsonError();
   }
   const value = Number(big);

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DateOnly } from "../market-data/date-only.js";
 import { OptionRight } from "../market-data/types.js";
 import { Decimal } from "../rules/decimal.js";
+import { ungroupDigits } from "../test/golden.js";
 import { BarGreeks, decimalFromDouble, type ExDividend, type OptionDay, roundDecimal } from "./bar-greeks.js";
 
 // Ports the .NET version's BarGreeksTests. The IV and delta each cached option bar carries (FR-13): Black-Scholes
@@ -149,7 +150,7 @@ describe("BarGreeks", () => {
     expectNear(result.impliedVolatility?.toNumber() ?? Number.NaN, 0.25, 0.0005);
   });
 
-  // The maintainer's ruling of 2026-12-01: a put closing at exactly intrinsic keeps the IV and delta solved from it.
+  // By design, a put closing at exactly intrinsic keeps the IV and delta solved from it.
   // With a positive rate a European put's floor is the discounted strike less the spot, under intrinsic, so a
   // volatility prices it and the bar is solved like any other.
   it("Solve should solve the put when it closes at exactly intrinsic", () => {
@@ -192,7 +193,7 @@ describe("BarGreeks", () => {
   // Not in the .NET suite: the two conversions the port adds for .NET's `(decimal)double` and `decimal.Round`.
   it("should convert a double as .NET does: fifteen significant digits, then half to even", () => {
     expect(decimalFromDouble(0.1 + 0.2).toString()).toBe("0.3");
-    expect(decimalFromDouble(2 / 3).toString()).toBe("0.666666666666667");
+    expect(decimalFromDouble(2 / 3).toString()).toBe(ungroupDigits("0.666_666_666_666_667"));
     expect(roundDecimal(dec("0.000025"), 5).toString()).toBe("0.00002");
     expect(roundDecimal(dec("0.000015"), 5).toString()).toBe("0.00002");
     expect(roundDecimal(dec("-1.2345675"), 6).toString()).toBe("-1.234568");

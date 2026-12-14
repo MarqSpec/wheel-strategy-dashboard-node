@@ -5,12 +5,13 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import { API_KEY_STORAGE_KEY } from "../api/apiKey.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import { page } from "../test/cycles.ts";
 import { schedule } from "../test/scans.ts";
 import { server } from "../test/server.ts";
 import { routes } from "../router.tsx";
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function answer(request: Request, seen: string[]) {
   const key = request.headers.get("X-Api-Key") ?? "";

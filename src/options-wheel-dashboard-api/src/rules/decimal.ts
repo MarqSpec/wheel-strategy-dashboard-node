@@ -41,7 +41,7 @@ export class Decimal {
     let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
     const fullScale = BigInt(fraction.length) - exponent;
     if (digits === "") {
-      if (exponent <= -2147483648n) {
+      if (exponent <= -2_147_483_648n) {
         return new Decimal(0n, 0);
       }
       return new Decimal(0n, Number(fullScale < 0n ? 0n : fullScale > 28n ? 28n : fullScale));

@@ -1,6 +1,7 @@
 import { MockAgent, fetch as undiciFetch } from "undici";
 import { describe, expect, it } from "vitest";
 
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../../test/credentials.js";
 import { DateOnly } from "../date-only.js";
 import { OptionSymbol } from "../option-symbol.js";
 import { Ticker } from "../ticker.js";
@@ -9,8 +10,8 @@ import { AlpacaMarketDataProvider } from "./alpaca-market-data.js";
 import { alpacaOptionsFrom, type AlpacaSettings } from "./alpaca-options.js";
 
 const NOW = new Date("2026-11-27T18:00:00.000Z");
-const KEY = "PKSYNTHETICKEYID0006";
-const SECRET = "synthetic-secret-never-real-0006";
+const KEY = syntheticAlpacaKeyId("0006");
+const SECRET = syntheticAlpacaSecret("0006");
 const ACME = Ticker.parse("ACME");
 const EXPIRY = DateOnly.of(2027, 1, 8);
 

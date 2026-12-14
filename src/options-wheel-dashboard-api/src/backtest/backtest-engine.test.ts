@@ -6,6 +6,7 @@ import { OptionRight } from "../market-data/types.js";
 import { Decimal } from "../rules/decimal.js";
 import { CutoffKind, Cutoffs, OpenOption, RuleSet } from "../rules/rule-set.js";
 import { DataFreshness } from "../scanner/scan-store.js";
+import { ungroupDigits } from "../test/golden.js";
 import { backtestAssumptions, firedCutoffs, ratioDecimals, roundRatio, runBacktest } from "./backtest-engine.js";
 import { BacktestInputs } from "./backtest-inputs.js";
 import { type BacktestResult, type SimulatedCycle, type SimulatedLeg } from "./backtest-result.js";
@@ -810,7 +811,7 @@ describe("BacktestEngine port", () => {
     expect(roundRatio(d("0.0196625")).toString()).toBe("0.019662");
     expect(roundRatio(d("0.0196635")).toString()).toBe("0.019664");
     expect(roundRatio(d("-0.0196625")).toString()).toBe("-0.019662");
-    expect(roundRatio(d("0.01966250001")).toString()).toBe("0.019663");
+    expect(roundRatio(d(ungroupDigits("0.019_662_500_01"))).toString()).toBe("0.019663");
     expect(roundRatio(d("0.5")).toString()).toBe("0.5");
   });
 

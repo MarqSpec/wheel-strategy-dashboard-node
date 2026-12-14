@@ -15,7 +15,7 @@ import type { HistoryData } from "./historyData.ts";
 // what a figure is, never what to do, and nothing here is called an edge, a grade or a forecast but in the one sentence
 // that says none is (FR-19). The tab reads and shows; nothing here opens or places a trade (D-8).
 
-/** The tab says once what its figures are not (FR-12, the maintainer's ruling of 2026-12-01). */
+/** The tab says once what its figures are not (FR-19, FR-20). */
 export const DISCLAIMER = "No figure on this tab is an edge, a grade or a forecast.";
 
 const count = new Intl.NumberFormat("en-US");

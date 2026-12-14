@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { DateOnly } from "../market-data/date-only.js";
 import { OptionRight } from "../market-data/types.js";
+import { readGolden } from "../test/golden.js";
 import { Decimal } from "./decimal.js";
 import {
   Cutoffs,
@@ -49,7 +48,7 @@ interface FailClosed {
   readonly errors?: readonly string[];
 }
 
-const fixture = JSON.parse(readFileSync(new URL("./parity.golden.json", import.meta.url), "utf8")) as {
+const fixture = readGolden(new URL("./parity.golden.json", import.meta.url)) as {
   cases: NetResult[];
   failClosed: FailClosed[];
 };

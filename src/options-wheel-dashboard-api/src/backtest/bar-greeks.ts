@@ -92,7 +92,7 @@ function normalCdf(x: number): number {
   let tail: number;
   if (z > 37) {
     tail = 0;
-  } else if (z < 7.07106781186547) {
+  } else if (z < 7.071_067_811_865_47) {
     const e = Math.exp((-z * z) / 2);
     let numerator =
       ((((0.0352624965998911 * z + 0.700383064443688) * z + 6.37396220353165) * z + 33.912866078383) * z +

@@ -43,8 +43,8 @@ No label carries a key, an id, a ticker or any user data (NFR-2).
 ## 3. Health
 
 `GET /health` answers 200 with `{"status":"ok"}` while the process serves. It needs the API key when one is configured;
-`/metrics` does not, so a smoke check against a keyed API uses `HEALTH_PATH=/metrics`
-([`DEPLOYMENT.md`](DEPLOYMENT.md) §3). Neither checks the database: a data route that cannot reach Postgres fails on
+`/metrics` does not, so a health check against a keyed API calls `/metrics`
+([`DEPLOYMENT.md`](DEPLOYMENT.md) §9). Neither checks the database: a data route that cannot reach Postgres fails on
 its own, and the pool logs each dropped connection ([`ARCHITECTURE.md`](ARCHITECTURE.md) *Database connections*).
 
 ## 4. Logs
