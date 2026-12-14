@@ -31,8 +31,7 @@ const count = new Intl.NumberFormat("en-US");
 
 /**
  * The one sentence on the tab that names an edge, a grade or a forecast, to say that no figure is one: FR-20 forbids
- * calling a figure one and FR-19 keeps the rest of the copy free of advice. History's sentence, word for word (the
- * maintainer's ruling of 2026-12-01).
+ * calling a figure one and FR-19 keeps the rest of the copy free of advice. History's sentence, word for word.
  */
 export const DISCLAIMER = "No figure on this tab is an edge, a grade or a forecast.";
 

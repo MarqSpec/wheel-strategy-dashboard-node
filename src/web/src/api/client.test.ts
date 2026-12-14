@@ -2,6 +2,7 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
+import { syntheticKey } from "../test/credentials.ts";
 import { server } from "../test/server.ts";
 import { submitApiKey } from "./apiKey.ts";
 import { ApiError, hasApiKey, request, setApiKey } from "./client.ts";
@@ -49,7 +50,7 @@ describe("request", () => {
   });
 
   it("should retry once without a stored key when that key is rejected", async () => {
-    const stored = "synthetic-stored-key-0123456789abcdef";
+    const stored = syntheticKey("stored", 16);
     setApiKey(stored);
     const seen: Array<string | null> = [];
     server.use(
@@ -66,7 +67,7 @@ describe("request", () => {
   });
 
   it("should not retry a key the viewer just submitted", async () => {
-    const submit = submitApiKey("synthetic-stored-key-0123456789abcdef") ?? undefined;
+    const submit = submitApiKey(syntheticKey("stored", 16)) ?? undefined;
     let calls = 0;
     server.use(
       http.get("/api/thing", () => {
@@ -82,18 +83,18 @@ describe("request", () => {
     expect(hasApiKey()).toBe(true);
   });
 
-  // The submit mark belongs to the request it is passed to: a poll that runs first, with no mark, retries without the
-  // key as any read does, and the marked request still shows the rejection.
-  it("should leave the submit mark to its own request when a poll runs first", async () => {
-    const submit = submitApiKey("synthetic-stored-key-0123456789abcdef") ?? undefined;
-    const calls = { poll: 0, marked: 0 };
+  // A KeySubmit applies only to the request it is passed to: a poll that runs first, without one, retries without the
+  // key as any read does, and the request given the KeySubmit still shows the rejection.
+  it("should apply the KeySubmit only to its own request when a poll runs first", async () => {
+    const submit = submitApiKey(syntheticKey("stored", 16)) ?? undefined;
+    const calls = { poll: 0, submitted: 0 };
     server.use(
       http.get("/api/poll", () => {
         calls.poll += 1;
         return new HttpResponse(null, { status: 401 });
       }),
       http.get("/api/thing", () => {
-        calls.marked += 1;
+        calls.submitted += 1;
         return new HttpResponse(null, { status: 401 });
       }),
     );
@@ -103,12 +104,12 @@ describe("request", () => {
       category: "Unauthorized",
     });
 
-    expect(calls).toEqual({ poll: 2, marked: 1 });
+    expect(calls).toEqual({ poll: 2, submitted: 1 });
     expect(hasApiKey()).toBe(true);
   });
 
-  it("should take the submit mark once", async () => {
-    const submit = submitApiKey("synthetic-stored-key-0123456789abcdef") ?? undefined;
+  it("should use a KeySubmit once", async () => {
+    const submit = submitApiKey(syntheticKey("stored", 16)) ?? undefined;
     let calls = 0;
     server.use(
       http.get("/api/thing", () => {
@@ -123,13 +124,13 @@ describe("request", () => {
     expect(calls).toBe(3);
   });
 
-  it("should give no mark for a blank key", () => {
+  it("should return no KeySubmit for a blank key", () => {
     expect(submitApiKey("   ")).toBeNull();
     expect(hasApiKey()).toBe(false);
   });
 
   it("should keep a stored key when the keyless retry is also refused", async () => {
-    const stored = "synthetic-stored-key-0123456789abcdef";
+    const stored = syntheticKey("stored", 16);
     setApiKey(stored);
     server.use(http.get("/api/thing", () => new HttpResponse(null, { status: 401 })));
 
@@ -138,7 +139,7 @@ describe("request", () => {
   });
 
   it("should keep the stored key when the API answers 403", async () => {
-    const stored = "synthetic-stored-key-0123456789abcdef";
+    const stored = syntheticKey("stored", 16);
     setApiKey(stored);
     server.use(
       http.get("/api/thing", () =>

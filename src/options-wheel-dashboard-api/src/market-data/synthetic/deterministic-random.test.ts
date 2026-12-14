@@ -23,9 +23,9 @@ describe("DeterministicRandom", () => {
 });
 
 const VECTORS = {
-  acmeKey: "13917730950228514496",
-  surrogateKey: "4648301235620065343",
-  uniform0: 0.27956952904434684,
-  uniformNegativeIndex: 0.04553662757310939,
-  normal: 0.5134840286333333,
+  acmeKey: String(13_917_730_950_228_514_496n),
+  surrogateKey: String(4_648_301_235_620_065_343n),
+  uniform0: 0.279_569_529_044_346_84,
+  uniformNegativeIndex: 0.045_536_627_573_109_39,
+  normal: 0.513_484_028_633_333_3,
 };

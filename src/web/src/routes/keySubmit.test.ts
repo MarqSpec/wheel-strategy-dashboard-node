@@ -3,6 +3,7 @@ import { type ActionFunctionArgs, type LoaderFunctionArgs, RouterContextProvider
 import { describe, expect, it } from "vitest";
 
 import { getScan } from "../api/scanner.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import { server } from "../test/server.ts";
 import { scannerAction, scannerLoader } from "./scannerData.ts";
 
@@ -10,7 +11,7 @@ import { scannerAction, scannerLoader } from "./scannerData.ts";
 // between, such as the Scanner action's poll of a running scan, cannot take the mark, so the loader still shows the
 // submitted key's rejection instead of retrying without it and forgetting it.
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function keyForm(): Request {
   const body = new FormData();

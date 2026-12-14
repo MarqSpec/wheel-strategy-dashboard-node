@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { DateOnly } from "../market-data/date-only.js";
 import { Decimal } from "../rules/decimal.js";
 import { EntryRules } from "../rules/rule-set.js";
+import { readGolden } from "../test/golden.js";
 import { bestPut, PutQuote } from "./put-selection.js";
 
 interface QuoteRow {
@@ -45,7 +44,7 @@ interface Row {
   readonly openInterest: string | null;
 }
 
-const rows = JSON.parse(readFileSync(new URL("./put-selection.golden.json", import.meta.url), "utf8")) as Row[];
+const rows = readGolden(new URL("./put-selection.golden.json", import.meta.url)) as Row[];
 
 function rulesOf(rules: RulesRow | null): EntryRules | null {
   if (rules === null) {

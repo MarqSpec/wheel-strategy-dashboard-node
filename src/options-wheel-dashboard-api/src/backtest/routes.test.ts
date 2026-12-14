@@ -7,6 +7,7 @@ import { BODY_JSON_MESSAGE } from "../positions/problems.js";
 import { Decimal } from "../rules/decimal.js";
 import { RuleSet } from "../rules/rule-set.js";
 import { RunStatus } from "../scanner/scan-store.js";
+import { testApiKey } from "../test/credentials.js";
 import { type BacktestCoordinator, CancelOutcome } from "./backtest-coordinator.js";
 import { BacktestDataSettings } from "./backtest-data-request.js";
 import {
@@ -93,14 +94,14 @@ async function appWith(fakes: Fakes = {}) {
     },
   } as unknown as BacktestCoordinator;
   const app = await buildApp({
-    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
     logger: silentLogger(),
     backtest: { backtests, coordinator },
   });
   return { app, started, asked, listed, cancelled };
 }
 
-const headers = { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" };
+const headers = { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" };
 const body = '{"tickers":["WHLX"],"from":"2026-06-01","to":"2026-07-31","startingCash":100000}';
 
 function errors(json: unknown): Record<string, string[]> {
@@ -249,7 +250,7 @@ describe("GET /api/backtest/runs", () => {
     await app.close();
   });
 
-  it.each(["abc", "3000000000", "1.5", "1&limit=2"])(
+  it.each(["abc", String(3_000_000_000), "1.5", "1&limit=2"])(
     "should refuse the limit %s as the binder does, under body",
     async (limit) => {
       const { app } = await appWith();
@@ -375,7 +376,7 @@ describe("POST /api/backtest/runs/{id}/cancel", () => {
 describe("without a database", () => {
   it("should not mount the backtest routes", async () => {
     const app = await buildApp({
-      config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+      config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
       logger: silentLogger(),
     });
 

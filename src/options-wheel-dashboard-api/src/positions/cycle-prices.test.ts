@@ -5,6 +5,7 @@ import { DateOnly } from "../market-data/date-only.js";
 import { type Ticker } from "../market-data/ticker.js";
 import { MarketDataError, MarketDataErrorKind, OptionRight, type MarketDataProvider } from "../market-data/types.js";
 import { OpenOption } from "../rules/rule-set.js";
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../test/credentials.js";
 import { readCyclePrices } from "./cycle-prices.js";
 
 // reference: REQUIREMENTS.md NFR-3, NFR-4; ARCHITECTURE.md *Market data*, *Instants on the wire*
@@ -56,8 +57,8 @@ describe("readCyclePrices when the provider fails", () => {
     // The stock snapshot never answers; the deadline cuts it off as the positions view's five seconds would.
     const alpaca = createMarketDataProvider(
       {
-        Alpaca__KeyId: "PKSYNTHETICKEYID0040",
-        Alpaca__SecretKey: "synthetic-secret-never-real-0040",
+        Alpaca__KeyId: syntheticAlpacaKeyId("0040"),
+        Alpaca__SecretKey: syntheticAlpacaSecret("0040"),
         Alpaca__DataBaseUrl: "https://data.alpaca.invalid",
         Alpaca__TradingBaseUrl: "https://paper-api.alpaca.invalid",
       },

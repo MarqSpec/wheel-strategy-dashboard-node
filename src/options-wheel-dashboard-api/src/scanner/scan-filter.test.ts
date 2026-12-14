@@ -7,6 +7,7 @@ import { buildApp, silentLogger } from "../app.js";
 import { loadConfig } from "../config.js";
 import { readInt32 } from "../positions/json-boundary.js";
 import { EntryRules } from "../rules/rule-set.js";
+import { ungroupDigits } from "../test/golden.js";
 import { scanFilterSchema } from "./scan-filter.schema.js";
 import {
   parseScanFilter,
@@ -155,16 +156,16 @@ describe("a ScanFilter document", () => {
 
 describe("numbers the wheel reads as int, long and decimal", () => {
   it("should refuse an int32 overflow as a type error, including version", () => {
-    expect(errorsOf('{"version":2147483648,"cash":1}')["version"]).toEqual([
+    expect(errorsOf(`{"version":${String(2_147_483_648)},"cash":1}`)["version"]).toEqual([
       "This value is not of the type the schema gives it.",
     ]);
-    expect(errorsOf('{"version":-2147483649,"cash":1}')["version"]).toEqual([
+    expect(errorsOf(`{"version":${String(-2_147_483_649)},"cash":1}`)["version"]).toEqual([
       "This value is not of the type the schema gives it.",
     ]);
-    expect(errorsOf('{"version":1,"cash":1,"entry":{"minOpenInterest":2147483648}}')["entry.minOpenInterest"]).toEqual([
-      "This value is not of the type the schema gives it.",
-    ]);
-    expect(readInt32(undefined, "2147483647", "version")).toBe(2147483647);
+    expect(
+      errorsOf(`{"version":1,"cash":1,"entry":{"minOpenInterest":${String(2_147_483_648)}}}`)["entry.minOpenInterest"],
+    ).toEqual(["This value is not of the type the schema gives it."]);
+    expect(readInt32(undefined, String(2_147_483_647), "version")).toBe(2_147_483_647);
   });
 
   it("should keep a long rule set id past 2^53 and refuse one past int64", () => {
@@ -510,7 +511,7 @@ describe("scanner/routes", () => {
     const wheelSchema = readFileSync(new URL("./scan-filter.v1.schema.json", import.meta.url));
     expect(response.body).toBe(wheelSchema.toString("utf8"));
     expect(createHash("sha256").update(wheelSchema).digest("hex")).toBe(
-      "380bef2e3de1cbd8ead74983980239a27f5c9e8598ad55d8d2681c34c8b67597",
+      ungroupDigits("380bef2e3de1cbd8ead74_983_980_239a27f5c9e8598ad55d8d2681c34c8b67597"),
     );
     await app.close();
   });

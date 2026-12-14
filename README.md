@@ -50,7 +50,7 @@ The code cites these by section (`DEPLOYMENT.md §3`, `CONVENTIONS.md §8.1`) an
 | `src/options-wheel-dashboard-api/` | The HTTP API: the routes, API-key access, configuration, the composition root (`app.ts`, `main.ts`), the Wheel ledger and rules, the scanner, history and backtest, the market-data providers (`market-data/`) and the Kysely migrations (`db/`) |
 | `src/web/` | The React + TypeScript (Vite) dashboard, served by nginx |
 | `src/tests/integration-tests/` | The integration tier (Vitest): the application against a real Postgres |
-| `scripts/` | `check-versions.sh` (one version everywhere), `deploy.sh` (the hosting hook), `smoke-check.sh`, and their tests in `scripts/tests/` |
+| `scripts/` | `check-versions.sh` (one version everywhere) and its test in `scripts/tests/` |
 | [`Dockerfile`](Dockerfile) · [`compose.yaml`](compose.yaml) | The API image, and the local stack with Postgres, published on 127.0.0.1 only |
 | `images/` | The diagrams in this README |
 | [`.env.example`](.env.example) | The names of the variables the API reads; copy it to `.env` to run the API from the shell |
@@ -97,7 +97,7 @@ To run the API on its own, in Development (where it applies its migrations at st
 export NODE_ENV=development PORT=5081
 export DATABASE_URL=postgres://wheel:wheel@127.0.0.1:5433/wheel
 export CORS_ALLOWED_ORIGINS=http://localhost:5174
-export WHEEL_API_KEY="$(openssl rand -hex 32)"   # optional: unset, the API serves without a key (D-18)
+export WHEEL_API_KEY=$(openssl rand -hex 32)     # optional: unset, the API serves without a key (D-18)
 node src/options-wheel-dashboard-api/dist/main.js
 curl -H "X-Api-Key: $WHEEL_API_KEY" http://localhost:5081/api/scanner/filter-schema
 ```
@@ -137,9 +137,9 @@ order call. The interface is in [`INTERFACES.md`](INTERFACES.md) Interface A.
 ## Releases
 
 Every package carries one SemVer version, the `VERSION` file, held together by `scripts/check-versions.sh`. Images
-are tagged by that version only. How to build, deploy, smoke-check and roll back a release is
+are tagged by that version only. How to build, deploy, check and roll back a release is
 [`DEPLOYMENT.md`](DEPLOYMENT.md) §5–§13.
 
 ## Licence
 
-Copyright 2026 Adam Marquette. All rights reserved: see [`LICENSE`](LICENSE).
+Copyright (c) 2026 Adam Marquette. Released under the MIT License: see [`LICENSE`](LICENSE).

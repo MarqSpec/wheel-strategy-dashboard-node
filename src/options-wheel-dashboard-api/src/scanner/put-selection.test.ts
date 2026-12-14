@@ -92,7 +92,7 @@ describe("PutSelection", () => {
   it("should judge open interest as an int and rank it as a long", () => {
     const huge = chosen([
       put({ symbol: "INT", openInterest: "100" }),
-      put({ symbol: "LONG", openInterest: "3000000000" }),
+      put({ symbol: "LONG", openInterest: String(3_000_000_000) }),
     ]);
     expect(huge.put.symbol).toBe("LONG");
     expect(bestPut([put({ symbol: "MISSING", openInterest: null })], asOf, "100000", wide)).toBeNull();

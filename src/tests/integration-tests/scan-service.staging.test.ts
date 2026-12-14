@@ -506,7 +506,7 @@ describe("ScanService on Postgres 17", () => {
     expect(recorded.quoted).toEqual(["STRK", "TYRL", "UMBR", "WAYN", "WHLX", "ACME", "GLBX", "INIT"]);
   });
 
-  // FR-4 (the maintainer's ruling of 2026-12-01): one list for a pass a rate limit split over several runs.
+  // FR-4: one list for a pass a rate limit split over several runs.
   it("should list the runs it resumed from when a rate limit split the pass over several runs", async () => {
     const document = filter(888_000);
     const first = await scan(document, rateLimited(market(), "STRK"));

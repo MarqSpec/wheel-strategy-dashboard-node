@@ -48,7 +48,7 @@ wheel-strategy-dashboard-node/
 ├── README.md                      what it is and how to run it
 ├── ARCHITECTURE.md                this file
 ├── REQUIREMENTS.md                users, permissions, use cases and requirements
-├── DEPLOYMENT.md                  configuration, images, releases and the hosting hook
+├── DEPLOYMENT.md                  configuration, images, releases and deploying
 ├── INTERFACES.md                  every external interface: Alpaca, Postgres and the HTTP API
 ├── CONVENTIONS.md                 the stack and the coding, configuration, logging and testing conventions
 ├── OBSERVABILITY.md               metrics, health, logs and alerts
@@ -65,8 +65,6 @@ wheel-strategy-dashboard-node/
 ├── compose.yaml                   local development: every service, published on 127.0.0.1
 ├── .env.example                   the variables the API reads; copy to .env
 ├── scripts/
-│   ├── deploy.sh                  the hosting hook: DEPLOY_PROVIDER selects the adapter; unset, it warns
-│   ├── smoke-check.sh             STAGING_URL / PRODUCTION_URL must answer 2xx
 │   └── tests/                     the scripts' own tests (*.test.sh)
 └── src/
     ├── options-wheel-dashboard-api/   the Fastify API, its migrations, jobs and unit tests

@@ -14,10 +14,10 @@
     "lint": "eslint . --max-warnings 0 && pnpm -r --if-present run lint",
     "test": "vitest run --project unit && vitest run --project timing && pnpm -r --if-present run test",
     "test:timing": "vitest run --project timing",
-    "test:integration:timing": "vitest run --project integration-timing",
+    "test:integration:timing": "vitest run --project integration-timing --silent=false",
     "test:coverage": "vitest run --project unit --coverage",
-    "test:integration": "vitest run --project integration",
-    "test:integration:none": "vitest run --project integration-none"
+    "test:integration": "vitest run --project integration --silent=false",
+    "test:integration:none": "vitest run --project integration-none --silent=false"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

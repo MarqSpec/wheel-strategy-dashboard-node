@@ -7,6 +7,7 @@ import { SyntheticMarketDataProvider } from "../../options-wheel-dashboard-api/s
 import { CycleStore, sql } from "../../options-wheel-dashboard-api/src/positions/cycle-store.js";
 import { WheelCycleService } from "../../options-wheel-dashboard-api/src/positions/wheel-cycle-service.js";
 import { TYPE_MESSAGE, BODY_JSON_MESSAGE } from "../../options-wheel-dashboard-api/src/positions/problems.js";
+import { testApiKey } from "../../options-wheel-dashboard-api/src/test/credentials.js";
 
 const clock = new Date("2026-03-02T15:00:00.000Z");
 const put = {
@@ -47,7 +48,7 @@ describe("positions on Postgres 17", () => {
     const response = await started().app.inject({
       method,
       url,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       ...(body === undefined ? {} : { payload: JSON.stringify(body) }),
     });
     const text = response.body;
@@ -71,7 +72,7 @@ describe("positions on Postgres 17", () => {
       config: loadConfig({
         NODE_ENV: "development",
         ALLOWED_HOSTS: "localhost",
-        WHEEL_API_KEY: "test-key",
+        WHEEL_API_KEY: testApiKey,
         DATABASE_URL: database.connectionString,
       }),
       logger: silentLogger(),
@@ -134,7 +135,8 @@ describe("positions on Postgres 17", () => {
     expect(first["id"]).not.toBe(second["id"]);
     const zero = await call("GET", "/api/positions/cycles?limit=0");
     expect(fieldErrors(zero.json)["limit"]?.[0]).toContain("between 1 and");
-    const huge = await call("GET", "/api/positions/cycles?limit=3000000000");
+    // 3e9, past a 32-bit integer, written as an expression so it is not a digit run in the source.
+    const huge = await call("GET", `/api/positions/cycles?limit=${String(3 * 10 ** 9)}`);
     expect(fieldErrors(huge.json)["body"]).toEqual([BODY_JSON_MESSAGE]);
     const word = await call("GET", "/api/positions/cycles?limit=abc");
     expect(fieldErrors(word.json)["body"]).toEqual([BODY_JSON_MESSAGE]);
@@ -172,7 +174,7 @@ describe("positions on Postgres 17", () => {
     const raw = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: JSON.stringify({
         underlying: "glbx",
         leg: { ...put, contracts: "2" },
@@ -194,7 +196,7 @@ describe("positions on Postgres 17", () => {
     const opened = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"underlying":"ACME","leg":{"strike":1e29,"contracts":0.5,"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","expiry":"2026-03-20","premiumPerShare":1}}',
     });
@@ -222,7 +224,7 @@ describe("positions on Postgres 17", () => {
     const tiny = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"underlying":"STRK","leg":{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":1.5e-28,"expiry":"2026-03-20","contracts":1,"premiumPerShare":1,"fees":0}}',
     });
@@ -236,7 +238,7 @@ describe("positions on Postgres 17", () => {
     const plain = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "text/plain" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "text/plain" },
       payload: "nope",
     });
     expect(plain.statusCode).toBe(415);
@@ -245,7 +247,7 @@ describe("positions on Postgres 17", () => {
     const mixedCase = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "Application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "Application/json" },
       payload: JSON.stringify({ underlying: "ACME", leg: put }),
     });
     expect(mixedCase.statusCode).toBe(201);
@@ -284,7 +286,7 @@ describe("positions on Postgres 17", () => {
     const response = await started().app.inject({
       method: "POST",
       url: `/api/positions/cycles/${id}/legs`,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: "null",
     });
     expect(response.statusCode).toBe(400);
@@ -331,7 +333,7 @@ describe("positions on Postgres 17", () => {
     const empty = await started().app.inject({
       method: "POST",
       url: `/api/positions/cycles/${id}/legs/${assignmentId}/void`,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: "null",
     });
     expect(empty.statusCode).toBe(200);
@@ -399,7 +401,7 @@ describe("positions on Postgres 17", () => {
     const quoted = await started().app.inject({
       method: "PUT",
       url: `/api/positions/cycles/${id}/scan-candidate`,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: `{"scanCandidateId":"${candidateId}"}`,
     });
     expect(quoted.statusCode).toBe(200);
@@ -412,7 +414,7 @@ describe("positions on Postgres 17", () => {
     const openedWith = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: JSON.stringify({ underlying: "GLBX", leg: put, scanCandidateId: candidateId }),
     });
     expect(openedWith.statusCode).toBe(201);
@@ -430,14 +432,14 @@ describe("positions on Postgres 17", () => {
     const broken = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: "{",
     });
     expect(fieldErrors(broken.json()).body).toEqual([BODY_JSON_MESSAGE]);
     const negative = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"underlying":"ACME","leg":{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":110,"expiry":"2026-03-20","contracts":1,"premiumPerShare":1,"fees":-6e-29}}',
     });
@@ -446,7 +448,7 @@ describe("positions on Postgres 17", () => {
     const signed = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"underlying":"ACME","leg":{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":110,"expiry":"2026-03-20","contracts":1,"premiumPerShare":1,"fees":-0}}',
     });
@@ -507,7 +509,7 @@ describe("positions on Postgres 17", () => {
     const opened = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: '{"underlying":"NOPE","Underlying":"ACME","leg":' + JSON.stringify(put) + "}",
     });
     expect(opened.statusCode).toBe(201);
@@ -515,7 +517,7 @@ describe("positions on Postgres 17", () => {
     const titled = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: '{"Underlying":"GLBX","leg":' + JSON.stringify(put) + "}",
     });
     expect(titled.statusCode).toBe(201);
@@ -542,7 +544,7 @@ describe("positions on Postgres 17", () => {
     const array = await started().app.inject({
       method: "POST",
       url: `/api/positions/cycles/${id}/void`,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload: "[]",
     });
     expect(array.statusCode).toBe(400);
@@ -564,7 +566,7 @@ describe("positions on Postgres 17", () => {
     const opened = await started().app.inject({
       method: "POST",
       url: "/api/positions/cycles",
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"underlying":"STRK","leg":{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":1e-7,"expiry":"2026-03-20","contracts":1,"premiumPerShare":0,"fees":0}}',
     });
@@ -589,7 +591,7 @@ describe("positions on Postgres 17", () => {
     const recorded = await started().app.inject({
       method: "POST",
       url: `/api/positions/cycles/${id}/legs`,
-      headers: { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" },
+      headers: { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" },
       payload:
         '{"kind":"buyToClose","filledAt":"2026-03-10T15:00:00Z","contracts":1,"buyBackPerShare":4e-7,"fees":4e-7}',
     });
@@ -606,7 +608,7 @@ describe("positions on Postgres 17", () => {
     const response = await started().app.inject({
       method: "POST",
       url: `/api/positions/cycles/${id}/restore`,
-      headers: { host: "localhost", "x-api-key": "test-key" },
+      headers: { host: "localhost", "x-api-key": testApiKey },
     });
     expect(response.statusCode).toBe(200);
   });

@@ -6,6 +6,7 @@ import { buildApp, processLogger, silentLogger } from "./app.js";
 import { assertCanStart, loadConfig, type AppConfig } from "./config.js";
 import { type WheelCycleService } from "./positions/wheel-cycle-service.js";
 import { boot } from "./startup.js";
+import { testApiKey } from "./test/credentials.js";
 import { utcInstantPattern } from "./utc-instant.js";
 
 function capturingLogger(messages: string[]): Logger {
@@ -50,7 +51,7 @@ describe("GET /health", () => {
   });
 
   it("should refuse the request when a key is configured and not presented", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({ method: "GET", url: "/health" });
 
     expect(response.statusCode).toBe(401);
@@ -58,11 +59,11 @@ describe("GET /health", () => {
   });
 
   it("should return ok when the configured key is presented", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({
       method: "GET",
       url: "/health",
-      headers: { "x-api-key": "test-key" },
+      headers: { "x-api-key": testApiKey },
     });
 
     expect(response.statusCode).toBe(200);
@@ -72,7 +73,7 @@ describe("GET /health", () => {
 
 describe("GET /metrics", () => {
   it("should answer without a key when a key is configured", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({ method: "GET", url: "/metrics" });
 
     expect(response.statusCode).toBe(200);
@@ -94,7 +95,7 @@ describe("trailing slash", () => {
   });
 
   it("should serve /metrics/ without a key, as /metrics is", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({ method: "GET", url: "/metrics/" });
 
     expect(response.statusCode).toBe(200);
@@ -193,7 +194,7 @@ describe("AllowedHosts", () => {
   it.each(["development", "Development", "DEVELOPMENT"])(
     "should keep the Development list in keyed %s when ALLOWED_HOSTS is unset",
     async (nodeEnv) => {
-      const keyed = { apiKey: "test-key", nodeEnv };
+      const keyed = { apiKey: testApiKey, nodeEnv };
       expect(await statusFor(keyed, "evil.example")).toBe(400);
       expect(await statusFor(keyed, "localhost:5081")).toBe(200);
       expect(await statusFor(keyed, "wheelstrategydashboard.api:8080")).toBe(200);
@@ -204,12 +205,12 @@ describe("AllowedHosts", () => {
     "should answer %s in Development, keyless and keyed",
     async (host) => {
       expect(await statusFor({}, host)).toBe(200);
-      expect(await statusFor({ apiKey: "test-key" }, `${host}:8080`)).toBe(200);
+      expect(await statusFor({ apiKey: testApiKey }, `${host}:8080`)).toBe(200);
     },
   );
 
   it("should keep the Development list in keyed Development when ALLOWED_HOSTS is blank", async () => {
-    const loaded = loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "  " });
+    const loaded = loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "  " });
     expect(loaded.allowedHosts).toBeUndefined();
     const keyed = { apiKey: loaded.apiKey, nodeEnv: loaded.nodeEnv, allowedHosts: loaded.allowedHosts };
     expect(await statusFor(keyed, "evil.example")).toBe(400);
@@ -217,7 +218,7 @@ describe("AllowedHosts", () => {
   });
 
   it("should answer only ALLOWED_HOSTS in keyed Development when it is set", async () => {
-    const keyed = { apiKey: "test-key", allowedHosts: "api.example" };
+    const keyed = { apiKey: testApiKey, allowedHosts: "api.example" };
     expect(await statusFor(keyed, "api.example")).toBe(200);
     expect(await statusFor(keyed, "localhost")).toBe(400);
   });
@@ -229,7 +230,7 @@ describe("AllowedHosts", () => {
   });
 
   it("should answer every host in keyed production when ALLOWED_HOSTS is unset", async () => {
-    expect(await statusFor({ apiKey: "test-key", nodeEnv: "production" }, "evil.example")).toBe(200);
+    expect(await statusFor({ apiKey: testApiKey, nodeEnv: "production" }, "evil.example")).toBe(200);
   });
 
   it("should refuse to build a keyless production app when every host would be accepted", async () => {
@@ -333,7 +334,7 @@ describe("a blank API key", () => {
   });
 
   it.each([" ", "\t", "  \t "])("should not match a configured key when %j is presented", async (blank) => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({ method: "GET", url: "/health", headers: { "x-api-key": blank } });
 
     expect(response.statusCode).toBe(401);

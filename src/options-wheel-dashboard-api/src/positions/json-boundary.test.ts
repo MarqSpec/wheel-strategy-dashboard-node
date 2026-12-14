@@ -47,7 +47,7 @@ describe("the option-right JSON boundary", () => {
 
 describe("JSON numbers at the positions boundary", () => {
   it("should read a long past int32 and a quoted integer", () => {
-    expect(readLong(3000000000, "3000000000", "cursor")).toBe("3000000000");
+    expect(readLong(3_000_000_000, String(3_000_000_000), "cursor")).toBe(String(3_000_000_000));
     expect(readLong(1, '"1"', "contracts")).toBe("1");
     const raw =
       '{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":110,"expiry":"2026-03-20","contracts":"1","premiumPerShare":1}';
@@ -136,8 +136,7 @@ describe("JSON numbers at the positions boundary", () => {
   });
 
   it("should refuse a contract count past int32 and a non-string kind", () => {
-    const huge =
-      '{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":110,"expiry":"2026-03-20","contracts":3000000000,"premiumPerShare":1}';
+    const huge = `{"kind":"sellCashSecuredPut","filledAt":"2026-03-02T15:00:00Z","strike":110,"expiry":"2026-03-20","contracts":${String(3_000_000_000)},"premiumPerShare":1}`;
     expect(refusal(() => readLeg(JSON.parse(huge), huge)).errors.contracts).toEqual([TYPE_MESSAGE]);
     const numbered = '{"kind":1,"filledAt":"2026-03-02T15:00:00Z"}';
     expect(refusal(() => readLeg(JSON.parse(numbered), "")).errors.kind).toEqual([TYPE_MESSAGE]);

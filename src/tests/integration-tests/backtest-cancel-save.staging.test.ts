@@ -21,6 +21,7 @@ import { SyntheticMarketDataProvider } from "../../options-wheel-dashboard-api/s
 import { MarketDataError, MarketDataErrorKind } from "../../options-wheel-dashboard-api/src/market-data/types.js";
 import { CycleStore } from "../../options-wheel-dashboard-api/src/positions/cycle-store.js";
 import { RunStatus } from "../../options-wheel-dashboard-api/src/scanner/scan-store.js";
+import { testApiKey } from "../../options-wheel-dashboard-api/src/test/credentials.js";
 
 // reference: REQUIREMENTS.md FR-15;
 // A cancel that lands on either side of the point where a backtest starts storing how it ended, on a throwaway
@@ -32,7 +33,7 @@ import { RunStatus } from "../../options-wheel-dashboard-api/src/scanner/scan-st
 // stored status agree.
 
 const serverUrl = process.env["DATABASE_URL"];
-const key = "test-key";
+const key = testApiKey;
 const headers = { host: "localhost", "x-api-key": key, "content-type": "application/json" };
 const request = '{"tickers":["WHLX"],"from":"2026-06-01","to":"2026-07-31","startingCash":100000}';
 

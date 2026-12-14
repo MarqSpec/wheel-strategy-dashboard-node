@@ -3,6 +3,7 @@ import { EventEmitter } from "node:events";
 import pg from "pg";
 import { describe, expect, it } from "vitest";
 
+import { syntheticCredential } from "../test/credentials.js";
 import {
   attachPoolErrorListener,
   POOL_ERROR_MESSAGE,
@@ -12,7 +13,7 @@ import {
 } from "./pool-errors.js";
 
 /** A synthetic connection string and user: the message must never reach the log. */
-const SECRET_TEXT = "postgres://demo-user:demo-secret@db.example.invalid:5432/wheel_demo";
+const SECRET_TEXT = `postgres://demo-user:${syntheticCredential("demo", "secret")}@db.example.invalid:5432/wheel_demo`;
 
 class FakeDatabaseError extends Error {
   readonly code = "57P01";

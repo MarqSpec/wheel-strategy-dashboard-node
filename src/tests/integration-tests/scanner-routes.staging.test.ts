@@ -15,6 +15,7 @@ import { ScanJob } from "../../options-wheel-dashboard-api/src/scanner/scan-job.
 import { ScanService } from "../../options-wheel-dashboard-api/src/scanner/scan-service.js";
 import { ScanStore, ScanTrigger } from "../../options-wheel-dashboard-api/src/scanner/scan-store.js";
 import { readScannerSettings } from "../../options-wheel-dashboard-api/src/scanner/scanner-config.js";
+import { testApiKey } from "../../options-wheel-dashboard-api/src/test/credentials.js";
 
 // reference: REQUIREMENTS.md FR-1–FR-6;
 // Ports the .NET version's ScannerRoutesTests, ScanCoordinatorTests and ScanJobTests: the API on a throwaway migrated
@@ -23,7 +24,7 @@ import { readScannerSettings } from "../../options-wheel-dashboard-api/src/scann
 // latest. The wheel's 403 for a read-only key has no counterpart: this port has one key with every permission (NFR-1).
 
 const serverUrl = process.env["DATABASE_URL"];
-const key = "test-key";
+const key = testApiKey;
 
 interface Started {
   readonly status: number;

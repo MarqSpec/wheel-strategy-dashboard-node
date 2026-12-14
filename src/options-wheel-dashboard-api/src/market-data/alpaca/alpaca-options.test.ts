@@ -2,6 +2,7 @@ import { inspect } from "node:util";
 
 import { describe, expect, it } from "vitest";
 
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../../test/credentials.js";
 import {
   AlpacaOptions,
   AlpacaOptionsError,
@@ -11,8 +12,8 @@ import {
 } from "./alpaca-options.js";
 import { AlpacaMarketDataProvider } from "./alpaca-market-data.js";
 
-const KEY = "PKSYNTHETICKEYID0001";
-const SECRET = "synthetic-secret-never-real-0001";
+const KEY = syntheticAlpacaKeyId("0001");
+const SECRET = syntheticAlpacaSecret("0001");
 
 function settings(overrides: Partial<AlpacaSettings> = {}): AlpacaSettings {
   return {

@@ -34,6 +34,7 @@ import {
   SETTLE_DAYS,
 } from "../../options-wheel-dashboard-api/src/history/put-path-reader.js";
 import { BacktestDataSettings } from "../../options-wheel-dashboard-api/src/backtest/backtest-data-request.js";
+import { testApiKey } from "../../options-wheel-dashboard-api/src/test/credentials.js";
 import { clearTicker, loaderOver } from "./support/backtest-cache-rows.js";
 import { callsOf, recordingMarket } from "./support/recording-market.js";
 
@@ -665,9 +666,9 @@ describe("History on Postgres 17", () => {
   });
 
   describe("GET /api/history", () => {
-    async function call(url: string, key: string | null = "test-key") {
+    async function call(url: string, key: string | null = testApiKey) {
       const app = await buildApp({
-        config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+        config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
         logger: silentLogger(),
         history: { history: new HistoryService(store(), () => clock), settings: { followingDays: 10 } },
       });

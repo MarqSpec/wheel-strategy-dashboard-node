@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { type RuleRow } from "../positions/cycle-store.js";
 import { Decimal } from "../rules/decimal.js";
+import { ungroupDigits } from "../test/golden.js";
 import { utcInstantPattern } from "../utc-instant.js";
 import { EntryOverrides, ScanFilter, scanFiltersEqual } from "./scan-filter.js";
 import { stored } from "./scan-service.js";
@@ -44,7 +45,7 @@ describe("worse", () => {
 describe("stored", () => {
   it.each([
     ["0.1234565", "0.123457"],
-    ["0.1234564999", "0.123456"],
+    [ungroupDigits("0.123_456_499_9"), "0.123456"],
     ["-0.1234565", "-0.123457"],
     ["12.5", "12.5"],
     ["0.0000004", "0.000000"],

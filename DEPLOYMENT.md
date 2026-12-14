@@ -25,7 +25,7 @@ Each must hold in every environment; the failure beside it is what you see when 
 |---|---|
 | **Nothing places an order** (D-8): no component calls an order, position or account endpoint of a broker, paper included | No symptom at run time. The adapter refuses any request outside its list of `GET`s ([`INTERFACES.md`](INTERFACES.md) A.2), and review is the catch |
 | **Every published port is bound to `127.0.0.1`** (NFR-6) | The API, the dashboard or Postgres answers from another machine on the network |
-| **One image, every environment**: the host runs the `:X.Y.Z` that was built, never a rebuild (§5, §11) | The Railway adapter fails a deployment that runs another digest |
+| **One image, every environment**: the host runs the `:X.Y.Z` that was built, never a rebuild (§5, §11) | The environment runs an image no release built; this copy does not check for it, so promote the digest (§11) |
 | **Secrets come from the environment**, never from source or the image (`.env` locally) | A committed value is caught only by review ([`ARCHITECTURE.md`](ARCHITECTURE.md) T-3) |
 | **With no API key configured the API serves without one** (D-18) | Start-up logs a warning naming the environment; outside Development it is fatal-level and says the API is OPEN, and the API refuses to start unless `ALLOWED_HOSTS` is an explicit list with no `*` |
 | **The container listens on 8080**, plain HTTP, as a non-root user; stdout carries diagnostics only | The published port answers nothing, or the host's health check fails |
@@ -59,20 +59,6 @@ default; a value out of range stops the start.
 The ranges are in [`.env.example`](.env.example). The dashboard has one build-time setting, `VITE_API_BASE_URL`,
 the API's origin, inlined into the bundle (empty is the page's own origin).
 
-The release steps (§9, §10) read these, wherever you run them:
-
-| Variable | Required | Default | Purpose |
-|---|---|---|---|
-| `DEPLOY_PROVIDER` | no | unset | `railway`, `azure` or `kubectl`. Unset: `scripts/deploy.sh` warns that nothing was deployed and succeeds |
-| `IMAGES` | for `railway` | `ghcr.io/<GITHUB_REPOSITORY>`, lower case | The images to deploy, space-separated, without a tag |
-| `RAILWAY_TOKEN` | when the provider is `railway` | — | A Railway project token scoped to the environment. `scripts/deploy.sh` sends it in a request header and never prints it |
-| `RAILWAY_ENVIRONMENT_ID` | no | unset | The Railway environment the token must be scoped to; unset, it must be named after the environment deployed to |
-| `DEPLOY_POLL_SECONDS` / `DEPLOY_POLL_ATTEMPTS` | no | `10` / `60` | How the Railway adapter waits for each deployment |
-| `AZURE_CONTAINER_APP` | when the provider is `azure` | — | Container App base name; the adapter appends `-<environment>` |
-| `KUBE_DEPLOYMENT` | when the provider is `kubectl` | — | Deployment to restart; the namespace is the environment |
-| `STAGING_URL` / `PRODUCTION_URL` | when a provider is set | unset | Base URL of the smoke check. Missing once a provider is set: `scripts/smoke-check.sh` fails |
-| `HEALTH_PATH` | no | `/` | Path appended to the smoke URL. `/metrics` answers without a key, so it suits a keyed API |
-
 ## 4. First run
 
 **Locally, with no credentials (synthetic market).** Only Docker is needed; Node.js 24 and pnpm are needed only to
@@ -97,13 +83,12 @@ only, `WHEEL_API_KEY`, `DATABASE_URL` and, optionally, the Alpaca key, all as se
 API's host name and `CORS_ALLOWED_ORIGINS` to the dashboard's exact origin; the dashboard image built with
 `VITE_API_BASE_URL` set to the API's public URL (D-16); a Postgres 17 beside it with the migrations applied (outside
 Development the API does not apply them, §7); TLS in front of anything served beyond localhost
-([`CONVENTIONS.md`](CONVENTIONS.md) §12). Then set the smoke check's variables: `STAGING_URL` or `PRODUCTION_URL`, the
-environment's base URL, and `HEALTH_PATH`.
+([`CONVENTIONS.md`](CONVENTIONS.md) §12). Then note the environment's base URL for the health check (§9).
 
 ## 5. Images
 
 Each release builds every image **once**, tagged with the version `X.Y.Z` (*Versioning*, below), and deploys that
-exact image. The host never builds from source: it pulls the tag `scripts/deploy.sh` names and runs it.
+exact image. The host never builds from source: it pulls the tag and runs it.
 
 ```bash
 VERSION=$(bash scripts/check-versions.sh --print)
@@ -128,8 +113,8 @@ non-root user on port 8080 and carry the version and revision as OCI labels.
 
 ```bash
 # point the environment's tag at a known-good X.Y.Z and redeploy (§9, §10)
-for img in $IMAGES; do docker buildx imagetools create --prefer-index=false --tag "$img:staging" "$img:1.3.0"; done
-bash scripts/deploy.sh staging 1.3.0     # production: the same with "production"
+for img in $REGISTRY/wheel-strategy-dashboard-node $REGISTRY/wheel-strategy-dashboard-node-web; do docker buildx imagetools create --prefer-index=false --tag "$img:staging" "$img:1.3.0"; done
+# then have the host pull :staging again (§10); production: the same with "production"
 ```
 
 Locally there is nothing to roll: check out the commit and run `docker compose up --build` again. The local
@@ -164,34 +149,22 @@ A release to an environment is, in order:
 1. Copy what runs now to `:<environment>-previous`, when `:<environment>` already exists. The first deploy of an
    environment has none.
 2. Point `:<environment>` at the digest you built (§11).
-3. Run `bash scripts/deploy.sh <environment> <version>` and then `bash scripts/smoke-check.sh <environment>`, which
-   needs `STAGING_URL` or `PRODUCTION_URL` to answer 2xx on `HEALTH_PATH`.
+3. Have the host pull `:<environment>` again and restart each service (§10), then check that the environment's base
+   URL answers 2xx: `/health` on a keyless API, `/metrics` on a keyed one
+   ([`OBSERVABILITY.md`](OBSERVABILITY.md) §3).
 4. If either fails, point `:<environment>` back at `:<environment>-previous`, deploy that version, and stop. On the
    first deploy there is no previous image: `:<environment>` stays on the new digest, and the rollback is yours.
 
-In the original release pipeline these steps run in a `promote.sh` step that is not part of this repository; the
-references to it in `scripts/deploy.sh` mean this sequence. Nothing else in this repository moves a tag. Until
-`DEPLOY_PROVIDER` names an adapter, `deploy.sh` deploys nothing and says so; once it does, a missing input or smoke
-URL fails the release.
+This copy moves no tag and deploys nothing on its own: these steps are yours to run, by hand or in your own pipeline.
 
-## 10. Host adapter
+## 10. Hosting
 
-`scripts/deploy.sh` is the only file that runs a host command. `DEPLOY_PROVIDER` selects the function: `railway`,
-`azure` or `kubectl`. Swapping hosts is a change to that function and the names it reads.
-
-**Railway.** Each image in `IMAGES` runs on one Railway service whose source is the moving tag: `<image>:staging` in
-the staging environment, `<image>:production` in production. The adapter starts a new deployment of each service,
-which pulls the tag again; it never builds from a repository. Before deploying anything it refuses a token scoped to
-another environment, a service in that environment that builds from a repository or runs no image, an image no
-service (or more than one) runs, and a tag the registry holds no digest for. It then deploys each service in
-`IMAGES` order and polls it until `SUCCESS` (or `SLEEPING`), failing on `FAILED`, `CRASHED`, `REMOVED`, `REMOVING`,
-`SKIPPED`, an approval it cannot give, or no success within the polls. A deployment that runs a different digest from
-the one the registry holds for the tag also fails. The service must be able to pull from your registry (a credential
-stored on the Railway service, if the registry is private). A keyless API there must set `ALLOWED_HOSTS` to an explicit
-list; that list stops DNS rebinding only, and a keyless API reachable on a public domain is open to anyone (D-18).
-
-**Another host.** Set `DEPLOY_PROVIDER` to `azure` or `kubectl`, or add a function beside `deploy_railway` and a
-matching `case` arm. Keep the tag promotion, the smoke URLs and `HEALTH_PATH` as they are.
+This copy carries no host adapter: deploy the images with your host's own tooling. Run each image as one service whose
+source is the moving tag (`<image>:staging` in staging, `<image>:production` in production), and deploy by pulling
+that tag again, never by building from a repository. The service must be able to pull from your registry (a
+credential stored on the host, if the registry is private). A keyless API on a host must set `ALLOWED_HOSTS` to an
+explicit list; that list stops DNS rebinding only, and a keyless API reachable on a public domain is open to anyone
+(D-18).
 
 To roll back by hand, deploy an earlier `:X.Y.Z`: the tags are the history, every image together (§6).
 `--prefer-index=false` copies the image's own manifest; without it, `imagetools create` wraps a single-platform image
@@ -220,6 +193,6 @@ bump the version before building the next release. The rules for bumping are in 
 
 ## 13. Promotion flow
 
-Build every image once as `:X.Y.Z` (§5), deploy that digest to staging (§9), smoke-check it, then promote the same
+Build every image once as `:X.Y.Z` (§5), deploy that digest to staging (§9), check it, then promote the same
 digest to production: production never rebuilds. Tag the released commit `vX.Y.Z` once production is up. Rolling
 back is deploying an earlier `:X.Y.Z` (§6).

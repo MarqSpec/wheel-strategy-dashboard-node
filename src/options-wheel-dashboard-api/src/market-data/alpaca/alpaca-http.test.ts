@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { MockAgent, fetch as undiciFetch } from "undici";
 import { describe, expect, it } from "vitest";
 
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../../test/credentials.js";
 import { MarketDataError, MarketDataErrorKind } from "../types.js";
 import { alpacaOptionsFrom } from "./alpaca-options.js";
 import {
@@ -26,8 +27,8 @@ import {
 } from "./alpaca-http.js";
 
 const NOW = new Date("2026-11-27T18:00:00.000Z");
-const KEY = "PKSYNTHETICKEYID0003";
-const SECRET = "synthetic-secret-never-real-0003";
+const KEY = syntheticAlpacaKeyId("0003");
+const SECRET = syntheticAlpacaSecret("0003");
 
 function options() {
   return alpacaOptionsFrom({

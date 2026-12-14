@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildApp, silentLogger } from "../app.js";
 import { type AppConfig } from "../config.js";
+import { testApiKey } from "../test/credentials.js";
 import { componentSchemas, schemaNames } from "./components.js";
 import { openApiDocument, openApiPath } from "./document.js";
 import { operations } from "./operations.js";
@@ -137,8 +138,8 @@ describe(`GET ${openApiPath}`, () => {
   });
 
   it("should not serve it outside Development: the path is an empty 404 as any path no route has", async () => {
-    const app = await appFor({ nodeEnv: "production", apiKey: "test-key" });
-    const response = await app.inject({ method: "GET", url: openApiPath, headers: { "x-api-key": "test-key" } });
+    const app = await appFor({ nodeEnv: "production", apiKey: testApiKey });
+    const response = await app.inject({ method: "GET", url: openApiPath, headers: { "x-api-key": testApiKey } });
 
     expect(response.statusCode).toBe(404);
     expect(response.body).toBe("");
@@ -146,9 +147,9 @@ describe(`GET ${openApiPath}`, () => {
   });
 
   it("should ask for the key when one is configured, as every route but /metrics does", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const refused = await app.inject({ method: "GET", url: openApiPath });
-    const served = await app.inject({ method: "GET", url: openApiPath, headers: { "x-api-key": "test-key" } });
+    const served = await app.inject({ method: "GET", url: openApiPath, headers: { "x-api-key": testApiKey } });
 
     expect(refused.statusCode).toBe(401);
     expect(served.statusCode).toBe(200);

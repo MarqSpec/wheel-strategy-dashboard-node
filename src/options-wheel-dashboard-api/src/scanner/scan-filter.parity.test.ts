@@ -1,9 +1,8 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { Decimal } from "../rules/decimal.js";
 import { EntryRules } from "../rules/rule-set.js";
+import { readGolden } from "../test/golden.js";
 import { parseScanFilter, serializeScanFilter } from "./scan-filter.js";
 
 interface FieldErrors {
@@ -23,7 +22,7 @@ interface Row {
   readonly exception: string | null;
 }
 
-const recorded = JSON.parse(readFileSync(new URL("./scan-filter.golden.json", import.meta.url), "utf8")) as Row[];
+const recorded = readGolden(new URL("./scan-filter.golden.json", import.meta.url)) as Row[];
 
 // The golden records the .NET version as it answered before its D-25, which has
 // `ScanFilterDocument.Parse` ignore one leading byte order mark, so these rows answer as the wheel answers now; its

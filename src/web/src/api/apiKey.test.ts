@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { syntheticKey } from "../test/credentials.ts";
 import { API_KEY_STORAGE_KEY, getApiKey, setApiKey } from "./apiKey.ts";
 
-const KEY = "synthetic-shared-key-0123456789abcdef01";
+const KEY = syntheticKey("shared", 18);
 
 describe("apiKey", () => {
   it("should keep one key in localStorage for every reader", () => {

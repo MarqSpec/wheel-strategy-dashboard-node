@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { alpacaOptionsFrom, readAlpacaSettings } from "../market-data/alpaca/alpaca-options.js";
 import { DateOnly } from "../market-data/date-only.js";
 import { Decimal } from "../rules/decimal.js";
+import { syntheticAlpacaKeyId, syntheticAlpacaSecret } from "../test/credentials.js";
 import { backtestFeed, defaultBacktestDataOptions, retentionCutoff, toSettings } from "./backtest-data-options.js";
 import { BacktestDataSettings, BacktestFeeds } from "./backtest-data-request.js";
 
@@ -81,8 +82,8 @@ describe("BacktestDataSettings", () => {
   it("AddBacktestApi should use the Alpaca key when Alpaca credentials are configured", () => {
     expect(
       feedFor({
-        Alpaca__KeyId: "PKSYNTHETICKEYID0007",
-        Alpaca__SecretKey: "synthetic-secret-never-real-0007",
+        Alpaca__KeyId: syntheticAlpacaKeyId("0007"),
+        Alpaca__SecretKey: syntheticAlpacaSecret("0007"),
         Alpaca__StockFeed: "delayed_sip",
         Alpaca__OptionFeed: "opra",
       }),

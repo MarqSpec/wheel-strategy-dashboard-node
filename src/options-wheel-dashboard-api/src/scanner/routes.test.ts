@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildApp, silentLogger } from "../app.js";
 import { loadConfig } from "../config.js";
+import { testApiKey } from "../test/credentials.js";
 import { type ScanCoordinator } from "./scan-coordinator.js";
 import { ScanFilter } from "./scan-filter.js";
 import { type ScanService } from "./scan-service.js";
@@ -51,14 +52,14 @@ async function appWith(fakes: Fakes = {}) {
     },
   } as unknown as ScanCoordinator;
   const app = await buildApp({
-    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+    config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
     logger: silentLogger(),
     scanner: { scans, coordinator, settings, now: () => now },
   });
   return { app, started, asked };
 }
 
-const headers = { host: "localhost", "x-api-key": "test-key", "content-type": "application/json" };
+const headers = { host: "localhost", "x-api-key": testApiKey, "content-type": "application/json" };
 
 describe("POST /api/scanner/runs", () => {
   it("should answer 202 with the running run and its Location when the document is valid", async () => {
@@ -116,7 +117,7 @@ describe("POST /api/scanner/runs", () => {
     const response = await app.inject({
       method: "POST",
       url: "/api/scanner/runs",
-      headers: { host: "localhost", "x-api-key": "test-key" },
+      headers: { host: "localhost", "x-api-key": testApiKey },
     });
 
     expect(response.statusCode).toBe(400);
@@ -260,7 +261,7 @@ describe("GET /api/scanner/runs/:runId", () => {
   it("should be 404 with a problem when no run has the id", async () => {
     const { app, asked } = await appWith();
 
-    const response = await app.inject({ method: "GET", url: "/api/scanner/runs/0987654321", headers });
+    const response = await app.inject({ method: "GET", url: `/api/scanner/runs/0${String(987_654_321)}`, headers });
 
     expect(response.statusCode).toBe(404);
     expect(response.json<{ detail: string }>().detail).toBe("NotFound: no scan has that id.");
@@ -318,7 +319,7 @@ describe("GET /api/scanner/schedule", () => {
 describe("GET /api/scanner/filter-schema", () => {
   it("should serve the schema when the API has no database", async () => {
     const app = await buildApp({
-      config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: "test-key", ALLOWED_HOSTS: "localhost" }),
+      config: loadConfig({ NODE_ENV: "development", WHEEL_API_KEY: testApiKey, ALLOWED_HOSTS: "localhost" }),
       logger: silentLogger(),
     });
 

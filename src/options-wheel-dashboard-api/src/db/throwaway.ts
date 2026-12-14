@@ -54,15 +54,23 @@ export async function withMigratedDatabase(
  * it has asked each idle client to end, not once the server has let it go, so a `DROP ... WITH (FORCE)` straight
  * after it can terminate a connection that is still closing: the client then emits 57P01, which a pool with no error
  * listener raised as an unhandled error, and which the pool's listener now logs instead (`attachPoolErrorListener`).
- * The wheel's fixture closes its pooled connections (`NpgsqlConnection.ClearAllPools`) before the same drop. `WITH (FORCE)` still ends any connection left after the
- * wait, and a warning names the database and how many connections it ends.
+ * The wheel's fixture closes its pooled connections (`NpgsqlConnection.ClearAllPools`) before the same drop.
+ * `WITH (FORCE)` still ends any connection left after the wait, and a warning names the database and how many
+ * connections it ends.
+ *
+ * A wait longer than `slowMs` warns too, though the connections left: a pool a test never ended keeps its clients
+ * until pg-pool's idle timeout (10 s by default, as long as this wait) and lets them go just before the deadline, so
+ * only the time it took shows the leak. The integration scripts run Vitest with `--silent=false`, so either warning
+ * shows in a passing run as well as a failing one.
  */
 export async function waitForBackendsToLeave(
   client: pg.Client,
   databaseName: string,
   timeoutMs = 10_000,
+  slowMs = 1_000,
 ): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
+  const started = Date.now();
+  const deadline = started + timeoutMs;
   for (;;) {
     const result = await client.query<{ connected: number }>(
       "SELECT count(*)::int AS connected FROM pg_stat_activity WHERE datname = $1",
@@ -70,6 +78,13 @@ export async function waitForBackendsToLeave(
     );
     const connected = result.rows[0]?.connected ?? 0;
     if (connected === 0) {
+      const waited = Date.now() - started;
+      if (waited > slowMs) {
+        console.warn(
+          `Throwaway database ${databaseName} took ${String(waited)} ms for its connections to leave; ` +
+            "a pool left open until its idle timeout is the likely cause.",
+        );
+      }
       return;
     }
     if (Date.now() >= deadline) {

@@ -6,7 +6,7 @@
 # dotenv files
 .env
 
-# Working trees, one per claimed issue
+# Local git worktrees
 .worktrees/
 
 # User-specific files

@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
+import { readGolden } from "../../test/golden.js";
 import { DateOnly } from "../date-only.js";
 import { OptionSymbol } from "../option-symbol.js";
 import { Ticker } from "../ticker.js";
@@ -156,9 +155,7 @@ interface GoldenFile {
   readonly markets: readonly MarketFixture[];
 }
 
-const fixture = JSON.parse(
-  readFileSync(new URL("./synthetic-market.golden.json", import.meta.url), "utf8"),
-) as GoldenFile;
+const fixture = readGolden(new URL("./synthetic-market.golden.json", import.meta.url)) as GoldenFile;
 const signal = new AbortController().signal;
 
 describe("synthetic market parameters", () => {

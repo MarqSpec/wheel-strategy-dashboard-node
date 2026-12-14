@@ -5,6 +5,7 @@ import { type AppConfig } from "./config.js";
 import { RouteTemplates, caseInsensitiveQuery, corsHeaders, corsMethods, kestrelMaxBodyBytes } from "./http-edges.js";
 import { problemType } from "./positions/problems.js";
 import { type WheelCycleService } from "./positions/wheel-cycle-service.js";
+import { testApiKey } from "./test/credentials.js";
 
 // The wheel's answers at the edges of its routes (ARCHITECTURE.md *HTTP edges*).
 
@@ -79,9 +80,9 @@ describe("a request no route matches", () => {
   });
 
   it("should ask for the key before answering a path whose escape does not decode, when a key is configured", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const without = await app.inject({ method: "GET", url: "/api/%zz" });
-    const withKey = await app.inject({ method: "GET", url: "/api/%zz", headers: { "x-api-key": "test-key" } });
+    const withKey = await app.inject({ method: "GET", url: "/api/%zz", headers: { "x-api-key": testApiKey } });
 
     expect(without.statusCode).toBe(401);
     expect(without.headers["www-authenticate"]).toBe("ApiKey");
@@ -140,7 +141,7 @@ describe("case", () => {
 
 describe("CORS preflight", () => {
   it("should answer an allowed origin with a 204 naming the policy's methods and headers, before the key", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({
       method: "OPTIONS",
       url: "/api/positions/cycles",
@@ -177,7 +178,7 @@ describe("CORS preflight", () => {
 
 describe("problems", () => {
   it("should challenge a missing key with WWW-Authenticate: ApiKey", async () => {
-    const app = await appFor({ apiKey: "test-key" });
+    const app = await appFor({ apiKey: testApiKey });
     const response = await app.inject({ method: "GET", url: "/api/scanner/filter-schema" });
 
     expect(response.statusCode).toBe(401);

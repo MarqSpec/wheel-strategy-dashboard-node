@@ -160,5 +160,5 @@ function readInt(token: string): number | undefined {
     return undefined;
   }
   const value = BigInt(trimmed);
-  return value < -2147483648n || value > 2147483647n ? undefined : Number(value);
+  return value < -2_147_483_648n || value > 2_147_483_647n ? undefined : Number(value);
 }

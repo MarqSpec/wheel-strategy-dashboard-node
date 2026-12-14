@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { setApiKey } from "../api/client.ts";
 import type { Cycle } from "../api/positions.ts";
+import { syntheticKey } from "../test/credentials.ts";
 import {
   assigned,
   callOpen,
@@ -22,7 +23,7 @@ import { server } from "../test/server.ts";
 import { Positions, PositionsLoading } from "./Positions.tsx";
 import { positionsAction, positionsLoader } from "./positionsData.ts";
 
-const KEY = "synthetic-test-key-0123456789abcdef0123";
+const KEY = syntheticKey("test", 20);
 
 function renderPositions() {
   const Stub = createRoutesStub([

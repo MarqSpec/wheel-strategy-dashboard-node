@@ -229,8 +229,8 @@ export function readLeg(value: unknown, raw: string, prefix = ""): LegInput {
   );
 }
 
-const INT32_MIN = -2147483648;
-const INT32_MAX = 2147483647;
+const INT32_MIN = -2_147_483_648;
+const INT32_MAX = 2_147_483_647;
 
 function readOptionalInt(
   body: Record<string, unknown>,

@@ -9,7 +9,7 @@ import {
   spreadPercentValue,
 } from "../rules/wheel-math.js";
 
-const int32Max = 2147483647n;
+const int32Max = 2_147_483_647n;
 const int32Mask = 0xffffffffn;
 const int32Sign = 0x80000000n;
 const int32Span = 0x100000000n;
